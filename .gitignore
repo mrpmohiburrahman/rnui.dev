@@ -1,5 +1,9 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Every env file is local except the committed template. A real key in a public
+# repository stays in history permanently.
 .env
+.env.*
+!.env.example
 
 # Staging copies of Assets. Demos and Posters are served from Cloudflare R2 and
 # are never committed — see docs/adr/0001-assets-served-from-object-storage-not-the-repo.md.
@@ -33,12 +37,57 @@
 /.next/
 /out/
 
+# Other build and cache roots. `.tmp/` is the Xcode and simulator build root:
+# it held 14.3 GB of `.a`, `.o` and `.pcm` files across `.tmp/derived` and
+# `.tmp/cache`, reached history once, and was removed on 2026-11-22. Unanchored,
+# because a nested `.tmp` is a temporary directory by definition.
+.tmp/
+/.cache/
+/dist/
+/.pnpm-store/
+.eslintcache
+.pnpm-debug.log*
+
+# Playwright and Vitest output that the rules above do not cover.
+/blob-report/
+/playwright/.cache/
+
+# Firebase emulator state and logs.
+/.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Husky writes this shim directory, and puts its own .gitignore inside it.
+/.husky/_/
+
 # production
 /build
 
 # misc
-.DS_Store
 *.pem
+
+# macOS and Windows files. A fork and a CI runner do not inherit the
+# machine-local `core.excludesFile`, so these must live in the repository.
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor state.
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs and failed-patch leftovers.
+*.log
+*.orig
+*.rej
 
 # debug
 npm-debug.log*
@@ -66,6 +115,22 @@ __data__
 # .next build, so eslint and vitest glob straight into them if they are tracked.
 .claude/worktrees/
 
+# Local agent state. `.claude/settings.json` and `.claude/skills/` are tracked,
+# so the directory itself stays visible. These paths used to live only in
+# .git/info/exclude, which a fresh clone does not inherit.
+.claude/checkpoints/
+.claude/mailbox/
+.claude/routines/.state/
+.claude/agent-registry.json
+.claude/agent-memory-local
+.claude/assistant-daemon-state.json
+.claude/first-run
+.claude/scheduled_tasks.lock
+.claude/scheduled_tasks.json
+.claude/settings.local.json
+.agent-duel/
+.code-review-graph/
+
 # Studio Dark before/after tour recordings (ticket 14). Megabytes of webm,
 # reproducible from a commit sha plus tests/tour/catalogue.spec.ts — not source.
 .scratch/studio-dark/recordings/
@@ -92,8 +157,12 @@ __data__
 # PUBLIC. The bucket is private precisely so unreviewed work is not; an accidental
 # `git add -A` after a fetch would undo that, so root-level mp4s never stage.
 # Nothing legitimate lives here: Demos are served from cdn.rnui.dev, and the repo
-# tracks no root-level mp4 (checked 2026-09-25).
+# tracks no root-level mp4 (checked 2026-09-25). The same rule covers the other
+# container formats a fetch or a screen recorder can leave behind.
 /*.mp4
+/*.webm
+/*.mov
+/*.mkv
 
 # Wrangler's local state. `wrangler d1 migrations list` creates a local miniflare
 # database even when you only wanted to read the pending list, and the .sqlite
