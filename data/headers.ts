@@ -68,4 +68,30 @@ export const headers: Recording[] = [
     category: "Headers",
     created_at: "2026-10-28T06:17:08.702Z",
   },
+  {
+    id: "01M8P12FHW7EH2M3MFE0HD0R8A",
+    caption: "Animated Header ScrollView",
+    demoPath: "demo/headers/animated_header_scrollview_ritesh.mp4",
+    posterPath: "thumbnails/headers/animated_header_scrollview_ritesh.avif",
+    durationMs: 7083,
+    aspect: 0.4599,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/animated-header-scrollview",
+    category: "Headers",
+    created_at: "2026-11-30T10:47:37.000Z",
+  },
+  {
+    id: "01M8P14E5A897NAGNZMA488CC6",
+    caption: "Circular Status Bar iPhone Duo",
+    demoPath: "demo/headers/circular_status_bar_iphone_duo_ritesh.mp4",
+    posterPath: "thumbnails/headers/circular_status_bar_iphone_duo_ritesh.avif",
+    durationMs: 5927,
+    aspect: 0.4599,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/circular-status-bar-iphone-duo",
+    category: "Headers",
+    created_at: "2026-11-30T10:48:41.000Z",
+  },
 ]

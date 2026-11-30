@@ -316,4 +316,30 @@ export const list: Recording[] = [
     category: "List",
     created_at: "2026-10-11T13:44:03.744Z",
   },
+  {
+    id: "01M8P13GPKTC4KGDNM5VPNE4KH",
+    caption: "Arc List",
+    demoPath: "demo/lists/arc_list_ritesh.mp4",
+    posterPath: "thumbnails/lists/arc_list_ritesh.avif",
+    durationMs: 5175,
+    aspect: 0.4594,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/arc-list",
+    category: "List",
+    created_at: "2026-11-30T10:48:11.000Z",
+  },
+  {
+    id: "01M8P1AN3CF4D8NEZPYAWCTTDV",
+    caption: "Orb",
+    demoPath: "demo/lists/orb_ritesh.mp4",
+    posterPath: "thumbnails/lists/orb_ritesh.avif",
+    durationMs: 3438,
+    aspect: 0.4594,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/unstable_orb",
+    category: "List",
+    created_at: "2026-11-30T10:52:05.000Z",
+  },
 ]

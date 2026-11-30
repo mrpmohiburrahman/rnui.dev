@@ -144,4 +144,17 @@ export const bottomsheets: Recording[] = [
     category: "Bottom Sheets",
     created_at: "2026-10-28T05:18:00.609Z",
   },
+  {
+    id: "01M8P160G3FSJM0C1YA61W2ATJ",
+    caption: "Gooey Popover",
+    demoPath: "demo/bottomsheets/gooey_popover_ritesh.mp4",
+    posterPath: "thumbnails/bottomsheets/gooey_popover_ritesh.avif",
+    durationMs: 1392,
+    aspect: 0.46,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/gooey-popover",
+    category: "Bottom Sheets",
+    created_at: "2026-11-30T10:49:32.000Z",
+  },
 ]
