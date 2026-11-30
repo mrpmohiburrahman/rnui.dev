@@ -342,4 +342,17 @@ export const list: Recording[] = [
     category: "List",
     created_at: "2026-11-30T10:52:05.000Z",
   },
+  {
+    id: "01M8PD67G93BNDS1HDTJZ8XSZP",
+    caption: "Circular List",
+    demoPath: "demo/lists/circular_list_ritesh.mp4",
+    posterPath: "thumbnails/lists/circular_list_ritesh.avif",
+    durationMs: 3557,
+    aspect: 0.46,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/circular-list",
+    category: "List",
+    created_at: "2026-11-30T14:19:23.000Z",
+  },
 ]

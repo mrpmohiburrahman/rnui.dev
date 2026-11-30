@@ -17,4 +17,17 @@ export const pickers: Recording[] = [
     category: "Pickers",
     created_at: "2024-11-23T06:01:11.148Z",
   },
+  {
+    id: "01M8PD67G9K4EDQC9V5GSQAYVF",
+    caption: "Radial Intro",
+    demoPath: "demo/pickers/radial_intro_ritesh.mp4",
+    posterPath: "thumbnails/pickers/radial_intro_ritesh.avif",
+    durationMs: 4632,
+    aspect: 0.46,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/radial-intro",
+    category: "Pickers",
+    created_at: "2026-11-30T14:19:23.000Z",
+  },
 ]

@@ -68,4 +68,30 @@ export const parallaxes: Recording[] = [
     category: "Parallaxes",
     created_at: "2025-11-25T19:54:03.000Z",
   },
+  {
+    id: "01M8PD67G9M1K2GHS8REZVX0R0",
+    caption: "Parallax Header",
+    demoPath: "demo/parallaxes/parallax_header_ritesh.mp4",
+    posterPath: "thumbnails/parallaxes/parallax_header_ritesh.avif",
+    durationMs: 3710,
+    aspect: 0.46,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/parallax-header",
+    category: "Parallaxes",
+    created_at: "2026-11-30T14:19:23.000Z",
+  },
+  {
+    id: "01M8PD67G9ENQD4CGZEYFQJSFN",
+    caption: "Parallax Carousel",
+    demoPath: "demo/parallaxes/parallax_carousel_ritesh.mp4",
+    posterPath: "thumbnails/parallaxes/parallax_carousel_ritesh.avif",
+    durationMs: 3382,
+    aspect: 0.46,
+    contributor: "Ritesh",
+    source:
+      "https://www.reacticx.com/components/parallax-carousel",
+    category: "Parallaxes",
+    created_at: "2026-11-30T14:19:23.000Z",
+  },
 ]
