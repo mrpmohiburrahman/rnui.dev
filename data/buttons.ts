@@ -485,4 +485,16 @@ export const buttons: Recording[] = [
     category: "Buttons",
     created_at: "2026-11-30T10:51:45.000Z",
   },
+  {
+    id: "01M8P4EYTWFHQVMXRPDGMTBY1P",
+    caption: "Aura Lift",
+    demoPath: "demo/buttons/aura_lift_ritesh.mp4",
+    posterPath: "thumbnails/buttons/aura_lift_ritesh.avif",
+    durationMs: 2437,
+    aspect: 0.4599,
+    contributor: "Ritesh",
+    source: "https://www.reacticx.com/components/aura-lift",
+    category: "Buttons",
+    created_at: "2026-11-30T11:46:51.868Z",
+  },
 ]
