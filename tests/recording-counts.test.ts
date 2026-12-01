@@ -14,7 +14,7 @@ import {
 // localeCompare tie-break, so the four the rail shows stay the four with the most.
 
 describe("RECORDINGS_PER_CATEGORY", () => {
-  it("counts the whole catalogue, per Category, summing to 496", () => {
+  it("counts the whole catalogue, per Category, summing to 499", () => {
     expect(RECORDINGS_PER_CATEGORY).toEqual({
       Accordions: 7,
       "Arc Sliders": 2,
@@ -26,27 +26,28 @@ describe("RECORDINGS_PER_CATEGORY", () => {
       "Drop Down": 10,
       "Full Apps": 6,
       Headers: 6,
-      List: 21,
+      List: 22,
       Loaders: 19,
       Misc: 279,
       Onboarding: 6,
       Parallaxes: 6,
-      Pickers: 2,
+      Pickers: 3,
       Sliders: 23,
-      "Tab bars": 28,
+      "Tab bars": 29,
     })
 
     const total = Object.values(RECORDINGS_PER_CATEGORY).reduce(
       (sum, count) => sum + count,
       0
     )
-    expect(total).toBe(496)
+    expect(total).toBe(499)
   })
 })
 
 describe("RECORDINGS_PER_CONTRIBUTOR", () => {
-  it("counts 32 contributors, the whole catalogue again", () => {
-    expect(Object.keys(RECORDINGS_PER_CONTRIBUTOR)).toHaveLength(32)
+  it("counts 33 contributors, the whole catalogue again", () => {
+    expect(Object.keys(RECORDINGS_PER_CONTRIBUTOR)).toHaveLength(33)
+    expect(RECORDINGS_PER_CONTRIBUTOR["Maxim Kachurin"]).toBe(3)
     expect(RECORDINGS_PER_CONTRIBUTOR["Enzo Manuel Mangano (Reactiive)"]).toBe(
       139
     )
@@ -94,6 +95,7 @@ describe("contributorsByCount", () => {
       { name: "Daehyeon Mun (문대현)", count: 4 },
       { name: "Andreev Danila", count: 3 },
       { name: "Lucas Lima", count: 3 },
+      { name: "Maxim Kachurin", count: 3 },
       { name: "Pushkar Tandon", count: 3 },
       { name: "Yassire Mtioui", count: 3 },
       { name: "Arnaud Dellinger (evening kid)", count: 2 },
@@ -108,6 +110,6 @@ describe("contributorsByCount", () => {
       { name: "Wahab Balogun", count: 1 },
     ])
 
-    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(496)
+    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(499)
   })
 })

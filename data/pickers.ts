@@ -30,4 +30,18 @@ export const pickers: Recording[] = [
     category: "Pickers",
     created_at: "2026-11-30T14:19:23.000Z",
   },
+  {
+    id: "01M8QHVHQJY6H4J0FQY6B707CS",
+    caption: "Adjustment Wheel",
+    demoPath: "demo/pickers/adjustment_wheel_maxim_kachurin_ios.mp4",
+    posterPath: "thumbnails/pickers/adjustment_wheel_maxim_kachurin_ios.avif",
+    durationMs: 3350,
+    aspect: 0.46,
+    contributor: "Maxim Kachurin",
+    source:
+      "https://github.com/maxim-kachurin/react-native-production-lab/tree/efa52e157e37b9f78db694dfb495b31e539087cf/src/screens/adjustment-wheel-screen",
+    githubId: "maxim-kachurin",
+    category: "Pickers",
+    created_at: "2026-12-01T01:00:10.355Z",
+  },
 ]

@@ -355,4 +355,19 @@ export const list: Recording[] = [
     category: "List",
     created_at: "2026-11-30T14:19:23.000Z",
   },
+  {
+    id: "01M8QHVHQT8PBWQ8FKNG2ZGBXV",
+    caption: "Apple Wallet",
+    demoPath: "demo/lists/apple_wallet_maxim_kachurin_ios.mp4",
+    posterPath: "thumbnails/lists/apple_wallet_maxim_kachurin_ios.avif",
+    durationMs: 5200,
+    aspect: 0.46,
+    hue: 208,
+    contributor: "Maxim Kachurin",
+    source:
+      "https://github.com/maxim-kachurin/react-native-production-lab/tree/efa52e157e37b9f78db694dfb495b31e539087cf/src/screens/apple-wallet-screen",
+    githubId: "maxim-kachurin",
+    category: "List",
+    created_at: "2026-12-01T01:00:10.363Z",
+  },
 ]

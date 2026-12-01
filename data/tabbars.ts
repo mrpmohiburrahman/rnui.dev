@@ -469,4 +469,19 @@ export const tabbars: Recording[] = [
     category: "Tab bars",
     created_at: "2026-11-30T10:51:12.000Z",
   },
+  {
+    id: "01M8QHVHQVVRR84CD7NZ7QVJGR",
+    caption: "Horizontal Pager",
+    demoPath: "demo/tabbars/horizontal_pager_maxim_kachurin_ios.mp4",
+    posterPath: "thumbnails/tabbars/horizontal_pager_maxim_kachurin_ios.avif",
+    durationMs: 4033,
+    aspect: 0.46,
+    hue: 217,
+    contributor: "Maxim Kachurin",
+    source:
+      "https://github.com/maxim-kachurin/react-native-production-lab/tree/efa52e157e37b9f78db694dfb495b31e539087cf/src/screens/horizontal-pager-screen",
+    githubId: "maxim-kachurin",
+    category: "Tab bars",
+    created_at: "2026-12-01T01:00:10.363Z",
+  },
 ]
