@@ -4582,4 +4582,20 @@ export const misc: Recording[] = [
     category: "Misc",
     created_at: "2026-12-01T04:52:43.731Z",
   },
+  {
+    id: "01M8R0CTT0CSNZ7MBFGVHHHRMG",
+    caption: "Product Flip Card",
+    demoPath: "demo/misc/product_flip_card_thomino.mp4",
+    posterPath: "thumbnails/misc/product_flip_card_thomino.avif",
+    durationMs: 8367,
+    aspect: 0.46,
+    hue: 203,
+    contributor: "Thomino",
+    source:
+      "https://github.com/thomino/expo-playground/tree/b81c45157584d452b729a052e0d396eb01c30516/app/screens/card-flip.tsx",
+    twitterId: "ThominoDesign",
+    githubId: "thomino",
+    category: "Misc",
+    created_at: "2026-12-01T05:14:16.821Z",
+  },
 ]
