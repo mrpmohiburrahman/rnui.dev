@@ -4566,4 +4566,20 @@ export const misc: Recording[] = [
     category: "Misc",
     created_at: "2026-11-30T14:19:23.000Z",
   },
+  {
+    id: "01M8QZ5C0XW8W1DS6ZE5AZG45Y",
+    caption: "Expandable Notes",
+    demoPath: "demo/misc/expandable_notes_thomino.mp4",
+    posterPath: "thumbnails/misc/expandable_notes_thomino.avif",
+    durationMs: 8333,
+    aspect: 0.46,
+    hue: 24,
+    contributor: "Thomino",
+    source:
+      "https://github.com/thomino/expo-playground/tree/b81c45157584d452b729a052e0d396eb01c30516/app/screens/notes.tsx",
+    twitterId: "ThominoDesign",
+    githubId: "thomino",
+    category: "Misc",
+    created_at: "2026-12-01T04:52:43.731Z",
+  },
 ]
