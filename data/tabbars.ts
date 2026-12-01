@@ -484,4 +484,19 @@ export const tabbars: Recording[] = [
     category: "Tab bars",
     created_at: "2026-12-01T01:00:10.363Z",
   },
+  {
+    id: "01M8R0YMMC3KFSP7BGGV7XV1MP",
+    caption: "iOS Bottom Accessory",
+    demoPath: "demo/tabbars/ios_bottom_accessory_thomino.mp4",
+    posterPath: "thumbnails/tabbars/ios_bottom_accessory_thomino.avif",
+    durationMs: 9600,
+    aspect: 0.46,
+    contributor: "Thomino",
+    source:
+      "https://github.com/thomino/expo-playground/tree/b81c45157584d452b729a052e0d396eb01c30516/app/screens/bottom-acc",
+    twitterId: "ThominoDesign",
+    githubId: "thomino",
+    category: "Tab bars",
+    created_at: "2026-12-01T05:24:00.323Z",
+  },
 ]

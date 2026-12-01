@@ -14,7 +14,7 @@ import {
 // localeCompare tie-break, so the four the rail shows stay the four with the most.
 
 describe("RECORDINGS_PER_CATEGORY", () => {
-  it("counts the whole catalogue, per Category, summing to 501", () => {
+  it("counts the whole catalogue, per Category, summing to 502", () => {
     expect(RECORDINGS_PER_CATEGORY).toEqual({
       Accordions: 7,
       "Arc Sliders": 2,
@@ -33,14 +33,14 @@ describe("RECORDINGS_PER_CATEGORY", () => {
       Parallaxes: 6,
       Pickers: 3,
       Sliders: 23,
-      "Tab bars": 29,
+      "Tab bars": 30,
     })
 
     const total = Object.values(RECORDINGS_PER_CATEGORY).reduce(
       (sum, count) => sum + count,
       0
     )
-    expect(total).toBe(501)
+    expect(total).toBe(502)
   })
 })
 
@@ -80,8 +80,9 @@ describe("contributorsByCount", () => {
       { name: "Daniel Friyia", count: 19 },
       { name: "Arunabh Verma", count: 17 },
       { name: "Konstantinos Efkarpidis", count: 11 },
+      // The two 10s tie: Thomino sorts before William Candillon.
+      { name: "Thomino", count: 10 },
       { name: "William Candillon", count: 10 },
-      { name: "Thomino", count: 9 },
       // The three 8s are the tie to break: Alireza sorts before Kacper,
       // then Phil, so the ranked list is stable when the data changes.
       { name: "Alireza Hadjar", count: 8 },
@@ -109,6 +110,6 @@ describe("contributorsByCount", () => {
       { name: "Wahab Balogun", count: 1 },
     ])
 
-    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(501)
+    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(502)
   })
 })
