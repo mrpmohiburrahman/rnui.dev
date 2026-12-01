@@ -14,7 +14,7 @@ import {
 // localeCompare tie-break, so the four the rail shows stay the four with the most.
 
 describe("RECORDINGS_PER_CATEGORY", () => {
-  it("counts the whole catalogue, per Category, summing to 504", () => {
+  it("counts the whole catalogue, per Category, summing to 505", () => {
     expect(RECORDINGS_PER_CATEGORY).toEqual({
       Accordions: 7,
       "Arc Sliders": 2,
@@ -33,14 +33,14 @@ describe("RECORDINGS_PER_CATEGORY", () => {
       Parallaxes: 6,
       Pickers: 3,
       Sliders: 23,
-      "Tab bars": 30,
+      "Tab bars": 31,
     })
 
     const total = Object.values(RECORDINGS_PER_CATEGORY).reduce(
       (sum, count) => sum + count,
       0
     )
-    expect(total).toBe(504)
+    expect(total).toBe(505)
   })
 })
 
@@ -73,7 +73,7 @@ describe("contributorsByCount", () => {
 
     expect(ranked).toEqual([
       { name: "Enzo Manuel Mangano (Reactiive)", count: 139 },
-      { name: "Ritesh", count: 119 },
+      { name: "Ritesh", count: 120 },
       { name: "Hewad Mubariz", count: 39 },
       { name: "Blazej Kustra", count: 32 },
       { name: "Solarin Johnson", count: 27 },
@@ -110,6 +110,6 @@ describe("contributorsByCount", () => {
       { name: "Wahab Balogun", count: 1 },
     ])
 
-    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(504)
+    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(505)
   })
 })

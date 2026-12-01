@@ -499,4 +499,19 @@ export const tabbars: Recording[] = [
     category: "Tab bars",
     created_at: "2026-12-01T05:24:00.323Z",
   },
+  {
+    id: "01M8RJAGYB8J6FA281C9N81AW0",
+    caption: "Expandable Bottom Tabs",
+    demoPath: "demo/tabbars/expandable_bottom_tabs_rit3zh.mp4",
+    posterPath: "thumbnails/tabbars/expandable_bottom_tabs_rit3zh.avif",
+    durationMs: 9517,
+    aspect: 0.46,
+    contributor: "Ritesh",
+    source:
+      "https://github.com/rit3zh/expandable-bottom-tabs/blob/810cd9df286e81580f111214de60633e19e54f2b/src/components/expandable-tab-bar/expandable-tab-bar.tsx",
+    twitterId: "rit3zh",
+    githubId: "rit3zh",
+    category: "Tab bars",
+    created_at: "2026-12-01T10:27:35.499Z",
+  },
 ]
