@@ -58,7 +58,7 @@ export function ShellChrome({
     return <div className="flex w-full flex-1 flex-col">{children}</div>
   }
 
-  if (segment === "blog") {
+  if (segment === "blog" || segment === "mcp") {
     return (
       <>
         {header}

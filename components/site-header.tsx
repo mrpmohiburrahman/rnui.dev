@@ -46,6 +46,7 @@ function ActiveSiteHeader(props: SiteHeaderProps) {
 
 function SectionNav({ pathname }: { pathname: string }) {
   const onBlog = pathname === "/blog" || pathname.startsWith("/blog/")
+  const onMcp = pathname === "/mcp"
   const onCatalogue = pathname === "/" || pathname === "/products" || pathname === "/bookmarks"
   const item = (active: boolean) =>
     cn(
@@ -67,6 +68,13 @@ function SectionNav({ pathname }: { pathname: string }) {
         className={item(onBlog)}
       >
         Blog
+      </Link>
+      <Link
+        href="/mcp"
+        aria-current={onMcp ? "page" : undefined}
+        className={item(onMcp)}
+      >
+        MCP
       </Link>
     </nav>
   )
@@ -126,18 +134,10 @@ function SiteHeaderBar({
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-header backdrop-blur-[10px]">
-      {/* Desktop: one 62px row. Below md the phone header below takes over. The
-          counter line is `lg` and up only: between md and lg the six control
-          groups do not fit side by side, and the counter is the one non-essential
-          piece (its text is still in the served HTML either way). The gutters
-          tighten in that same band: a fixed 424px search plus the right-hand
-          cluster is 782px at the 768px breakpoint with 18px gutters, which made
-          the whole document scroll sideways by 14px. */}
+      {/* Desktop: let search shrink before the navigation or controls wrap. */}
       <div className="hidden h-[62px] items-center px-[26px] md:flex md:gap-[10px] lg:gap-[18px]">
-        {/* Left column: wordmark. flex-1 makes this column share the free space
-            equally with the right column, so the center column (search) sits
-            at the viewport's midpoint regardless of each side's content width. */}
-        <div className="flex flex-1 items-center gap-[18px]">
+        {/* On wide screens, equal side columns center the search field. */}
+        <div className="flex shrink-0 items-center gap-[18px] lg:flex-1">
           <Link href="/" className="flex items-baseline gap-[9px]">
             <span className="text-[16px] font-bold tracking-[-0.02em] text-t1">
               rnui<span className="text-acc">.dev</span>
@@ -146,18 +146,14 @@ function SiteHeaderBar({
           <SectionNav pathname={pathname} />
         </div>
 
-        {/* Center column: search bar at fixed width. The two equal flex-1
-            columns on either side center it at the viewport's midpoint. */}
-        <div className="w-[424px] flex-shrink-0">
+        <div className="min-w-0 max-w-[424px] flex-1 lg:w-[424px] lg:flex-none">
           <CatalogueSearch
             recordingCount={recordingCount}
             searchParams={searchParams}
           />
         </div>
 
-        {/* Right column: Saved + mode toggle. flex-1 matches the left
-            column and justify-end pushes its content to the gutter. */}
-        <div className="flex flex-1 items-center justify-end gap-[10px]">
+        <div className="ml-auto flex shrink-0 items-center justify-end gap-[10px] lg:flex-1">
           {/* The Saved chip (Catalogue.dc.html:30). Accent on /bookmarks,
               plain elsewhere.
 
