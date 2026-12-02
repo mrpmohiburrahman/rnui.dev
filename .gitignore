@@ -12,6 +12,11 @@
 /public/demo/
 /public/thumbnails/
 
+# Private Recording build prompts. Stored in Cloudflare D1 (`prompts` table) in
+# production so bots and scrapers cannot read them from the public git repo.
+# Local staging copies stay here for `pnpm dev` and `pnpm prompts:d1:sync`.
+/data/prompts/
+
 # Raw simulator captures. The compressed Demo is the Published Asset, and a raw clip can pass
 # GitHub's 100 MB file limit.
 /.argent/

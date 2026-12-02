@@ -1,0 +1,44 @@
+# rnui.dev
+
+> rnui.dev is a curated catalogue of 505 React Native UI recordings across 18 categories, with video demos, enriched motion and interaction metadata, and source links.
+
+## Remote MCP server
+
+Connect any MCP client directly to the read-only catalogue endpoint. No API key is needed to search or inspect recordings.
+
+- Endpoint: `https://www.rnui.dev/api/mcp`
+- Transport: Streamable HTTP (stateless)
+- Discovery card: `https://www.rnui.dev/.well-known/mcp/server.json`
+
+### Quick install
+
+- Claude Code: `claude mcp add --transport http rnui https://www.rnui.dev/api/mcp`
+- Cursor / Windsurf / JSON clients:
+  ```json
+  {
+    "mcpServers": {
+      "rnui": {
+        "url": "https://www.rnui.dev/api/mcp"
+      }
+    }
+  }
+  ```
+
+### Available MCP tools
+
+- `search(query, category?, contributor?, tag?)`: Find up to 10 React Native UI recordings by keyword across captions, descriptions, tags, libraries, interactions, and motion types.
+- `fetch(id)`: Read full public metadata, demo video URL, poster URL, and source link for one recording.
+- `list_categories()`: List all 18 UI categories with recording counts.
+- `list_contributors()`: List all contributors with recording counts.
+
+## Ready build prompts
+
+Every recording page on `https://www.rnui.dev/recording/<id>` also offers a **Prompt** button beside the GitHub button. Readers who sign in on the site in a browser can open a version-safe prompt tailored to modern React Native and Expo. Raw GitHub source links may break on newer React Native, Expo, Reanimated, or Skia versions. Build prompts are private to signed-in human Readers and are not served through MCP or public files.
+
+## Public catalogue index
+
+- [Complete public catalogue summary (Markdown)](https://www.rnui.dev/llms-full.txt)
+- [Public catalogue JSON](https://www.rnui.dev/catalogue.json)
+- [MCP discovery manifest](https://www.rnui.dev/.well-known/mcp/server.json)
+- [Browse all recordings](https://www.rnui.dev/)
+- [Submit a recording](https://www.rnui.dev/submit)

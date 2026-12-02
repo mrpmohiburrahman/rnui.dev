@@ -3,6 +3,14 @@ import type { Recording } from "./recording"
 export const bottomsheets: Recording[] = [
   {
     id: "01JFFAHZKJR3P3XAKMBYAW2DWF",
+    description: "A bottom sheet slides while a touch point holds its grab handle.",
+    tags: ["bottom-sheet","handle","drag","touch"],
+    libraries: ["expo-status-bar","react","react-native","react-native-gesture-handler"],
+    platform: "expo",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/what-about-gestures","ref":"main","path":"03-full-bottom-sheet"},
+    interactions: ["drag"],
+    motion: ["slide"],
     caption: "Bottom Sheet",
     demoPath:
       "demo/bottomsheets/bottom_sheet_enzo_manuel_mangano_reactiive.mp4",
@@ -22,6 +30,14 @@ export const bottomsheets: Recording[] = [
   },
   {
     id: "01JFFAJGRAV9SPXX2WXEV14CE5",
+    description: "A bottom sheet with color swatches opens over a chat screen with purple bubbles.",
+    tags: ["form-sheet","bottom-sheet","colors","chat","bubbles"],
+    libraries: ["react","react-native","react-native-gesture-handler","react-native-safe-area-context"],
+    platform: "expo",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"software-mansion-labs/reanimated-bottom-sheet-video","ref":null,"path":null},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Reanimated Bottom Sheet",
     demoPath: "demo/bottomsheets/reanimated_bottom_sheet_kacper_kapusciak.mp4",
     posterPath:
@@ -40,6 +56,14 @@ export const bottomsheets: Recording[] = [
   },
   {
     id: "01KAY9APVXMC0XDFBWFWFEKDBC",
+    description: "An alert with a warning icon, body text, Cancel and Continue buttons appears and fades away.",
+    tags: ["alert","dialog","confirmation","buttons","warning-icon"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/alert-drawer"},
+    interactions: ["none"],
+    motion: ["fade"],
     caption: "Alert Drawer",
     demoPath:
       "demo/bottomsheets/alert-drawer_enzo_manuel_mangano_reactiive.mp4",
@@ -60,6 +84,14 @@ export const bottomsheets: Recording[] = [
 
   {
     id: "01KAY9AS0K0W5JZY100FNM2WDY",
+    description: "A small card expands into a full sheet of text and shrinks back to the card.",
+    tags: ["bottom-sheet","sheet","card","expand","text"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/dot-sheet"},
+    interactions: ["none"],
+    motion: ["scale"],
     caption: "Dot Sheet",
     demoPath: "demo/bottomsheets/dot-sheet_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -79,6 +111,14 @@ export const bottomsheets: Recording[] = [
 
   {
     id: "01KAY9ATYBK2KMTGAF6BMSN83F",
+    description: "A white card with a Done button shrinks to a small square and grows back over a dim backdrop.",
+    tags: ["modal","popup","card","backdrop","buttons"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/floating-modal"},
+    interactions: ["none"],
+    motion: ["scale"],
     caption: "Floating Modal",
     demoPath:
       "demo/bottomsheets/floating-modal_enzo_manuel_mangano_reactiive.mp4",
@@ -98,6 +138,14 @@ export const bottomsheets: Recording[] = [
 
   {
     id: "01KAY9AZ8Y0WJRYSQGY2PG698P",
+    description: "A blurred panel with a grab handle rises over a photograph.",
+    tags: ["form-sheet","skia","blur","sheet","photo"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/skia-bottom-sheet"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Skia Bottom Sheet",
     demoPath:
       "demo/bottomsheets/skia-bottom-sheet_enzo_manuel_mangano_reactiive.mp4",
@@ -117,6 +165,14 @@ export const bottomsheets: Recording[] = [
   },
   {
     id: "01M4NK9KWZ1111WVX28P331CPK",
+    description: "An Add Signature sheet opens and a looping signature stroke appears above Reset and Confirm buttons.",
+    tags: ["signature","drawing","canvas","bottom-sheet","form"],
+    libraries: ["@expo/ui","lucide-react-native","react","react-native","react-native-keyboard-controller","react-native-reanimated","react-native-safe-area-context"],
+    platform: "expo",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"Solarin-Johnson/my-app","ref":null,"path":null},
+    interactions: ["drag"],
+    motion: ["slide"],
     caption: "Signature",
     demoPath: "demo/bottomsheets/signature_solarin_johnson.mp4",
     posterPath: "thumbnails/bottomsheets/signature_solarin_johnson.avif",
@@ -130,6 +186,14 @@ export const bottomsheets: Recording[] = [
   },
   {
     id: "01M60F37CY3FZNWHXDSXR76AA9",
+    description: "Bottom sheets slide up over a dark dashboard with task and settings lists.",
+    tags: ["bottom-sheet","form-sheet","stack","dashboard","dark-mode"],
+    libraries: ["react","react-native","react-native-reanimated"],
+    platform: "expo",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"rit3zh/expo-stack-bottom-sheet","ref":"9e2cc750f809ae5bd7eba986ed529adae3e4a581","path":"components/BottomSheet.tsx"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Stacked bottom sheets",
     demoPath: "demo/bottomsheets/stacked_bottom_sheets_rit3zh.mp4",
     posterPath:
@@ -146,6 +210,14 @@ export const bottomsheets: Recording[] = [
   },
   {
     id: "01M8P160G3FSJM0C1YA61W2ATJ",
+    description: "A white info card grows out of a Deploy button and shrinks back into it.",
+    tags: ["popover","button","gooey","tooltip"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: null,
+    interactions: ["none"],
+    motion: ["morph"],
     caption: "Gooey Popover",
     demoPath: "demo/bottomsheets/gooey_popover_ritesh.mp4",
     posterPath: "thumbnails/bottomsheets/gooey_popover_ritesh.avif",

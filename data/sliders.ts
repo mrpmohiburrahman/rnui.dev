@@ -3,6 +3,14 @@ import type { Recording } from "./recording"
 export const sliders: Recording[] = [
   {
     id: "01JGQM3VTD76MGKR01N04D8HNN",
+    description: "Four sliders labeled with code snippets move white thumbs along tracks as values change.",
+    tags: ["slider","skia","code-labels","colors"],
+    libraries: ["@shopify/react-native-skia","react","react-native","react-native-gesture-handler","react-native-reanimated"],
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"aswincheriyala/react-native-animation-workouts","ref":"master","path":"skia-examples/SkiaSliderReanimated/index.js"},
+    interactions: ["drag"],
+    motion: ["slide"],
     caption: "iOS shutdown slider",
     demoPath: "demo/sliders/skia_slider_aswin_c.mp4",
     posterPath: "thumbnails/sliders/skia_slider_aswin_c.avif",
@@ -19,6 +27,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01JFP0FAB9E9H8V6FZZBBNSWBT",
+    description: "A white power button slides across a red slide to power off bar.",
+    tags: ["power-off-slider","slide-to-power-off","ios-slider","slider","shutdown"],
+    libraries: ["@expo/vector-icons","react","react-native","react-native-gesture-handler","react-native-reanimated","react-native-svg"],
+    platform: "expo",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"kostas64/react-native-animated-components","ref":"master","path":"src/screens/ShutdownIOSScreen.tsx"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "iOS shutdown slider",
     demoPath: "demo/sliders/ios_shutdown_sliders_konstantinos_efkarpidis.mp4",
     posterPath:
@@ -37,6 +53,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01JFP0R9ZDWVDJR4KPSDDQ63Q2",
+    description: "A bar splits into blue left and pink right sections whose percentages change.",
+    tags: ["slider","percentage","colors","split","bar"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"andreev-danila/fancy-slider","ref":null,"path":null},
+    interactions: ["none"],
+    motion: ["layout"],
     caption: "Fancy Slider",
     demoPath: "demo/sliders/fancy_slider_andreev_danila.mp4",
     posterPath: "thumbnails/sliders/fancy_slider_andreev_danila.avif",
@@ -53,6 +77,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01JFP1AQFST1QYWFB59DNN55F7",
+    description: "A hand holds a phone where the volume number changes as the phone tilts.",
+    tags: ["slider","sensor","volume","settings","tilt"],
+    libraries: ["@babel/core","@babel/plugin-proposal-nullish-coalescing-operator","@babel/plugin-proposal-optional-chaining","@babel/plugin-transform-arrow-functions","@babel/plugin-transform-object-assign","@babel/plugin-transform-shorthand-properties","@babel/plugin-transform-template-literals","@babel/preset-typescript","convert-source-map","invariant","react","react-native"],
+    platform: "unknown",
+    licence: "MIT",
+    sourceRef: {"host":"github.com","repo":"software-mansion/react-native-reanimated","ref":"refs/pull/4330/head","path":null},
+    interactions: ["device-motion"],
+    motion: [],
     caption: "Sensor Based Slider",
     demoPath: "demo/sliders/sensor_based_slider_kacper_kapusciak.mp4",
     posterPath: "thumbnails/sliders/sensor_based_slider_kacper_kapusciak.avif",
@@ -70,6 +102,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01KAY9AP339VMHHQ30SK5YXXH6",
+    description: "Large colorful numbers change and shift position on a dark background.",
+    tags: ["counter","numbers","3d","gradient-text","transition"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/3d-scroll-transition"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "3d Scroll Transition",
     demoPath:
       "demo/sliders/3d-scroll-transition_enzo_manuel_mangano_reactiive.mp4",
@@ -90,6 +130,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9APTS9MKHBM0D3S9HN24X",
+    description: "A knob slides along a track while the price above rolls through changing digits.",
+    tags: ["slider","price","range-slider","track","knob","numbers"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/airbnb-slider"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Airbnb Slider",
     demoPath: "demo/sliders/airbnb-slider_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -109,6 +157,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9AQG4K5XG6B6CB7WR23TD",
+    description: "A horizontal bar splits into coffee and milk sections whose percentages change.",
+    tags: ["slider","coffee","balance","segmented-bar","percentage"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/balance-slider"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Balance Slider",
     demoPath: "demo/sliders/balance-slider_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -127,6 +183,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9AR6CSFK41Y8T54XA55EB",
+    description: "Purple squares move over black under a grey touch circle while some squares turn blurred.",
+    tags: ["blur","grid","squares","touch-indicator"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/blurred-scroll"},
+    interactions: ["scroll"],
+    motion: ["slide","blur"],
     caption: "Blurred Scroll",
     demoPath: "demo/sliders/blurred-scroll_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -146,6 +210,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9ARN6HP67BZ5T00R99MT9",
+    description: "Clock hands rotate beside a vertical list of times that scrolls to new values.",
+    tags: ["clock","time-picker","picker","wheel","analog"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/clock-time-picker"},
+    interactions: ["scroll"],
+    motion: ["rotate","slide"],
     caption: "Clock Time Picker",
     demoPath:
       "demo/sliders/clock-time-picker_enzo_manuel_mangano_reactiive.mp4",
@@ -165,6 +237,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9ARXZPTYWJRVZ1PVMN3PJ",
+    description: "Purple knobs with numbers sit on a thin line and change position.",
+    tags: ["slider","knob","range-slider","handle"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/cuberto-slider"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Cuberto Slider",
     demoPath: "demo/sliders/cuberto-slider_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -183,6 +263,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9ASDD995KYPKW9Z8N0HQN",
+    description: "A red arc grows around a circle while the number inside changes.",
+    tags: ["slider","ring","timer","duration","circular-progress"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/duration-slider"},
+    interactions: ["none"],
+    motion: ["rotate"],
     caption: "Duration Slider",
     demoPath: "demo/sliders/duration-slider_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -202,6 +290,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9ATZEET4P71MR6THA0MHF",
+    description: "A round number bubble travels along a blue bar as the number changes from 0 to 100.",
+    tags: ["slider","slider-thumb","value-bubble","progress-bar","blue-bar"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/fluid-slider"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Fluid Slider",
     demoPath: "demo/sliders/fluid-slider_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -221,6 +317,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9AXWQ4G1BEE7DPY4JGBY5",
+    description: "A slider knob moves along a dashed track and the photo colours change.",
+    tags: ["slider","photo","aurora","adjustment","colors"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/prequel-slider"},
+    interactions: ["none"],
+    motion: ["color-shift"],
     caption: "Prequel Slider",
     demoPath: "demo/sliders/prequel-slider_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -240,6 +344,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9AYJ1FWVDFDD6XJ50K39F",
+    description: "A long list of headings and paragraphs scrolls while a round arrow button stays on screen.",
+    tags: ["scroll","list","text","headings","progress"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/scroll-progress"},
+    interactions: ["scroll"],
+    motion: ["slide"],
     caption: "Scroll Progress",
     demoPath: "demo/sliders/scroll-progress_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -258,6 +370,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9AYN7KABY2P2D2BZKF0K8",
+    description: "A dark panel rises from the bottom and shows Next Page and Close buttons.",
+    tags: ["form-sheet","panel","button","sheet","navigation"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/scrollable-bottom-sheet"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Scrollable Bottom Sheet",
     demoPath:
       "demo/sliders/scrollable-bottom-sheet_enzo_manuel_mangano_reactiive.mp4",
@@ -278,6 +398,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9AZGPFQZ8SX3XPQ8C5ZKB",
+    description: "A marker moves around a round colour wheel with a bright gradient.",
+    tags: ["skia","colors","slider","color-picker","wheel"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/skia-color-picker"},
+    interactions: ["none"],
+    motion: [],
     caption: "Skia Color Picker",
     demoPath:
       "demo/sliders/skia-color-picker_enzo_manuel_mangano_reactiive.mp4",
@@ -298,6 +426,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01KAY9B2AMN590C8YP5WTNDTHQ",
+    description: "Numbers roll through the wheel of a picker and settle on a value.",
+    tags: ["picker","wheel","numbers","scroll"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/wheel-picker"},
+    interactions: ["scroll"],
+    motion: ["slide"],
     caption: "Wheel Picker",
     demoPath: "demo/sliders/wheel-picker_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -316,6 +452,14 @@ export const sliders: Recording[] = [
 
   {
     id: "01M43HNGQHAV5CAY5QB14MANVK",
+    description: "A big day number rolls from 2 up to 31 while a red slider moves to the right.",
+    tags: ["calendar","slider","date","picker","numbers"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"enzomanuelmangano/demos","ref":"main","path":"src/animations/calendar-days"},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Calendar Days",
     demoPath: "demo/sliders/calendar_days_enzo_manuel_mangano_reactiive.mp4",
     posterPath:
@@ -334,6 +478,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01M4NHJ8XFHG2FTB286QTSHAC0",
+    description: "A playback progress bar fills from the left between two time labels.",
+    tags: ["slider","progress-bar","playback-controls","scrubber","media-player"],
+    libraries: ["@expo/ui","lucide-react-native","react","react-native","react-native-keyboard-controller","react-native-reanimated","react-native-safe-area-context"],
+    platform: "expo",
+    licence: "unknown",
+    sourceRef: {"host":"github.com","repo":"Solarin-Johnson/my-app","ref":null,"path":null},
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Slider Playback Control",
     demoPath: "demo/sliders/slider_playback_control_solarin_johnson.mp4",
     posterPath: "thumbnails/sliders/slider_playback_control_solarin_johnson.avif",
@@ -347,6 +499,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01M8P1550QB8M28DKKXSH85MJ5",
+    description: "A volume slider fills toward the right end and then empties again.",
+    tags: ["slider","volume","elastic","control"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: null,
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Elastic Slider",
     demoPath: "demo/sliders/elastic_slider_ritesh.mp4",
     posterPath: "thumbnails/sliders/elastic_slider_ritesh.avif",
@@ -360,6 +520,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01M8P18CVX2MHA9A7WJB9VF0BR",
+    description: "A white handle moves along a dotted gray track and the shaded part of the track changes length.",
+    tags: ["slider","range-slider","track","handle","dotted-track"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: null,
+    interactions: ["none"],
+    motion: ["slide"],
     caption: "Range Slider",
     demoPath: "demo/sliders/range_slider_ritesh.mp4",
     posterPath: "thumbnails/sliders/range_slider_ritesh.avif",
@@ -373,6 +541,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01M8P18ZQCYRJASK1ZMKXZCVJF",
+    description: "A thin seek bar thickens as a white fill grows along it and then shrinks away.",
+    tags: ["seek-bar","slider","progress-bar","scrubber","timeline"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: null,
+    interactions: ["none"],
+    motion: ["layout"],
     caption: "Seek Bar",
     demoPath: "demo/sliders/seek_bar_ritesh.mp4",
     posterPath: "thumbnails/sliders/seek_bar_ritesh.avif",
@@ -386,6 +562,14 @@ export const sliders: Recording[] = [
   },
   {
     id: "01M8P19SPZ07C7Y9WYBWB0HJX3",
+    description: "A thin horizontal track turns into a wavy line next to the slider thumb and straightens again.",
+    tags: ["slider","squiggly-slider","wavy-line","track","horizontal-slider"],
+    libraries: "unknown",
+    platform: "unknown",
+    licence: "unknown",
+    sourceRef: null,
+    interactions: ["none"],
+    motion: ["morph"],
     caption: "Squiggly Slider",
     demoPath: "demo/sliders/squiggly_slider_ritesh.mp4",
     posterPath: "thumbnails/sliders/squiggly_slider_ritesh.avif",

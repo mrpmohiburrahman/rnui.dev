@@ -35,6 +35,11 @@ pnpm dev
 
 Open http://localhost:3000.
 
+## Catalogue MCP
+
+Public endpoint: `https://www.rnui.dev/api/mcp` (Streamable HTTP, read-only).
+See the [client setup, smoke test, and maintainer wizard](./docs/mcp/README.md).
+
 ## Submit an animation
 
 Found a React Native UI animation worth featuring? Submit it at **[rnui.dev/submit](https://www.rnui.dev/submit)** with its source link (GitHub repo, Expo Snack, or gist). A maintainer reviews each submission before it is published. Do not open an issue to submit an animation.

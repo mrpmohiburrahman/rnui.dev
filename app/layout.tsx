@@ -71,13 +71,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs Index"
+          href="/llms.txt"
+        />
         {/* Every Demo and Poster comes from here, so warm the connection early. */}
-        {CDN_ORIGIN && (
+        {CDN_ORIGIN ? (
           <>
             <link rel="preconnect" href={CDN_ORIGIN} />
             <link rel="dns-prefetch" href={CDN_ORIGIN} />
           </>
-        )}
+        ) : null}
       </head>
       <PostHogProvider>
         <body className="flex min-h-screen flex-col">

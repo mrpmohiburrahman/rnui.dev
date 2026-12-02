@@ -1,0 +1,33 @@
+{
+  "name": "dev.rnui/catalogue",
+  "title": "rnui.dev React Native UI Catalogue",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for searching and inspecting 505 React Native UI recordings across 18 categories on rnui.dev.",
+  "websiteUrl": "https://www.rnui.dev",
+  "documentationUrl": "https://www.rnui.dev/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.rnui.dev/api/mcp"
+  },
+  "authentication": {
+    "type": "none"
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Find up to 10 Recordings by keyword across captions, descriptions, tags, libraries, interactions, and motion types."
+    },
+    {
+      "name": "fetch",
+      "description": "Read full public metadata, media URLs, and source links for one Recording by id."
+    },
+    {
+      "name": "list_categories",
+      "description": "List all 18 Category names and Recording counts."
+    },
+    {
+      "name": "list_contributors",
+      "description": "List all Contributor names and Recording counts."
+    }
+  ]
+}

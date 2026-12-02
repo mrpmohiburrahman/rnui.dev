@@ -28,6 +28,7 @@ import { incrementVoteCount } from "@/app/actions/increment-vote-count"
 
 import InteractiveVideo, { type MediaState } from "./interactive-video"
 import { countView, PlaybackOwner } from "./playback-owner"
+import { PromptModal } from "./prompt-modal"
 import { RecordingCard } from "./recording-card"
 
 /** Turn a measured width÷height aspect (ticket 03) into the "a:b" the media
@@ -166,6 +167,7 @@ export function RecordingDetail({
     playing: false,
     failed: false,
   })
+  const [promptOpen, setPromptOpen] = useState(false)
 
   // The displayed vote count follows the Recording with this visitor's clicks
   // added on top, the same pattern the tile works out in full
@@ -443,6 +445,14 @@ export function RecordingDetail({
               <span aria-hidden>{saved ? "◆" : "◇"}</span>{" "}
               {saved ? "Saved" : "Save"}
             </button>
+            {/* Prompt */}
+            <button
+              type="button"
+              onClick={() => setPromptOpen(true)}
+              className="flex items-center gap-2 text-[13px] font-medium px-3.5 py-2.5 rounded-[10px] border border-acc bg-acc-soft text-acc focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-acc focus-visible:outline-offset-3"
+            >
+              Prompt
+            </button>
             {/* Repo */}
             <a
               href={recording.source}
@@ -464,11 +474,11 @@ export function RecordingDetail({
           <p className="m-0 text-[11.5px] leading-[1.5] text-t2">
             {/* Votes never left the browser (map decision 5); saves did.
                 Sign-in-to-save ticket 07: a save needs a signed-in Reader and
-                then follows their account across devices. One sentence for both
-                states, because this body does not know which it is in. */}
+                then follows their account across devices. Prompts also require
+                sign-in so they stay gated behind an authenticated Reader. */}
             Your vote stays in this browser on this device — clearing site data
-            clears it. Saving needs a sign-in, and your saved Demos follow your
-            account.
+            clears it. Saving and viewing prompts need a sign-in, and your saved
+            Demos follow your account.
           </p>
         </div>
 
@@ -534,6 +544,13 @@ export function RecordingDetail({
         >
           <span aria-hidden>{saved ? "◆" : "◇"}</span>
         </button>
+        <button
+          type="button"
+          onClick={() => setPromptOpen(true)}
+          className="flex items-center px-3.5 py-3 rounded-[11px] border min-h-[44px] text-[12.5px] font-medium border-acc bg-acc-soft text-acc"
+        >
+          Prompt
+        </button>
         <a
           href={recording.source}
           target="_blank"
@@ -548,6 +565,12 @@ export function RecordingDetail({
           Open repo <span aria-hidden>↗</span>
         </a>
       </div>
+      <PromptModal
+        open={promptOpen}
+        onOpenChange={setPromptOpen}
+        recordingId={recording.id}
+        caption={recording.caption}
+      />
     </div>
   )
 }

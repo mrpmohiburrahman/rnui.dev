@@ -1,6 +1,7 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /api/prompts/
 
 # Host
 Host: https://www.rnui.dev

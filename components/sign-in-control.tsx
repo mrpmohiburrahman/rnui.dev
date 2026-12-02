@@ -125,7 +125,7 @@ const PROVIDER_IDS_TO_ID: Record<ReaderProviderId, string> = {
  * Save gate's centered modal — so the copy and the doors cannot drift between
  * them.
  */
-function ProviderActions({
+export function ProviderActions({
   authError,
   linkAction,
   lastUsed,

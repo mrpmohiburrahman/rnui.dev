@@ -44,10 +44,13 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   if (!recording) return {}
 
   const title = `${recording.caption} — ${recording.contributor}`
-  const description = `${recording.caption}, a ${recording.category} demo by ${recording.contributor}.`
+  const description =
+    recording.description ??
+    `${recording.caption}, a ${recording.category} demo by ${recording.contributor}.`
   return {
     title,
     description,
+    keywords: recording.tags,
     openGraph: {
       title,
       description,
@@ -95,8 +98,31 @@ export default async function RecordingPage(props: Params) {
     .filter((r) => r.contributor === current.contributor && r.id !== current.id)
     .slice(0, 2)
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: current.caption,
+    description:
+      current.description ??
+      `${current.caption}, a ${current.category} React Native UI recording by ${current.contributor}.`,
+    author: {
+      "@type": "Person",
+      name: current.contributor,
+    },
+    codeRepository: current.source,
+    programmingLanguage: "TypeScript",
+    runtimePlatform: current.platform ?? "React Native",
+    keywords: (current.tags ?? []).join(", "),
+    url: `https://www.rnui.dev/recording/${current.id}`,
+    image: getCdnUrl(current.posterPath),
+  }
+
   return (
     <div className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* The shared-link header (Detail.dc.html:13-18) — this route's whole
           header, not a row under the catalogue's: components/site-shell.tsx
           gives `/recording/*` no catalogue header and no rail, because the

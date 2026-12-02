@@ -6,6 +6,16 @@ module.exports = {
   // is where a crawler ends up either way.
   siteUrl: process.env.SITE_URL || "https://www.rnui.dev",
   generateRobotsTxt: true, // (optional)
+  exclude: ["/api/prompts/*"],
+  robotsTxtOptions: {
+    policies: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/prompts/"],
+      },
+    ],
+  },
 
   // There is no `exclude` here, and that is a decision rather than an omission.
   //

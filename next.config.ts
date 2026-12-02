@@ -7,6 +7,29 @@ const nextConfig: NextConfig = {
   // Next.js 16 uses Turbopack by default
   turbopack: {},
 
+  async rewrites() {
+    if (
+      process.env.NODE_ENV !== "development" ||
+      process.env.NEXT_PUBLIC_CDN_URL
+    ) {
+      return []
+    }
+
+    // Serve local staging copies first. The CDN supplies existing catalogue assets.
+    return {
+      fallback: [
+        {
+          source: "/demo/:path*",
+          destination: "https://cdn.rnui.dev/demo/:path*",
+        },
+        {
+          source: "/thumbnails/:path*",
+          destination: "https://cdn.rnui.dev/thumbnails/:path*",
+        },
+      ],
+    }
+  },
+
   async redirects() {
     return [
       // `preview.rnui.dev` was where the studio-dark Design was reviewed while it
@@ -80,6 +103,19 @@ const nextConfig: NextConfig = {
       // redirects into middleware, which is a lot of moving parts for nothing a
       // crawler would have indexed. The middleware redirects in middleware.ts
       // *do* carry it, having run after the header was written.
+      {
+        source: "/api/prompts/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive, nosnippet, noai, noimageai",
+          },
+          {
+            key: "Cache-Control",
+            value: "private, no-store, no-cache, must-revalidate",
+          },
+        ],
+      },
       {
         source: "/:path*",
         has: [

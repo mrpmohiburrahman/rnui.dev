@@ -8,6 +8,9 @@ type LoadedConfig = {
   productionBrowserSourceMaps?: boolean
   compiler?: { runAfterProductionCompile?: unknown }
   redirects: () => Promise<unknown[]>
+  headers: () => Promise<
+    Array<{ source: string; headers: Array<{ key: string; value: string }> }>
+  >
 }
 type ConfigFn = (
   phase: string,
@@ -82,4 +85,14 @@ describe("next.config", () => {
       })
     }
   )
+
+  it("sets strict no-index and no-AI headers on /api/prompts/:path*", async () => {
+    const headerRules = await (await loadConfig()).headers()
+    const rule = headerRules.find((r) => r.source === "/api/prompts/:path*")
+    expect(rule).toBeDefined()
+    expect(rule?.headers).toContainEqual({
+      key: "X-Robots-Tag",
+      value: "noindex, nofollow, noarchive, nosnippet, noai, noimageai",
+    })
+  })
 })

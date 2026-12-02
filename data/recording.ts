@@ -75,6 +75,20 @@ export type Recording = {
   aspect?: number
   /** Dominant hue of the Poster in degrees, 0–359. Absent when the Poster has no colour. */
   hue?: number
+  /** Intent metadata. Legacy Recordings can omit all eight fields. */
+  description?: string
+  tags?: string[]
+  libraries?: string[] | "unknown"
+  platform?: string
+  licence?: string
+  sourceRef?: {
+    host: string
+    repo: string
+    path: string | null
+    ref: string | null
+  } | null
+  interactions?: string[]
+  motion?: string[]
   contributor: string
   source: string
   twitterId?: string

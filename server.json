@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.rnui/catalogue",
+  "description": "Search and read the rnui.dev catalogue of React Native UI Recordings.",
+  "version": "1.0.0",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://www.rnui.dev/api/mcp" }
+  ]
+}

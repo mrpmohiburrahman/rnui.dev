@@ -1,3 +1,4 @@
+import spdxIds from "spdx-license-ids/index.json"
 import { describe, expect, it } from "vitest"
 
 import { allRecordings } from "../data/catalogue"
@@ -6,6 +7,7 @@ import {
   CATEGORY_NAMES,
   LEGACY_REDIRECTS,
 } from "../data/categories"
+import { CORE_TAGS, INTERACTIONS, MOTION } from "../data/enrichment"
 import type { Recording } from "../data/recording"
 import { demoPathFor, narrow, posterPathFor } from "../lib/asset-path"
 import { config as middlewareConfig } from "../middleware"
@@ -123,6 +125,112 @@ describe("catalog data integrity", () => {
   })
 })
 
+// These expectations do not derive from the vocabulary that authors edit (ADR-0005).
+const interactions =
+  "tap drag swipe scroll long-press pinch keyboard device-motion none".split(
+    " "
+  )
+const motion =
+  "fade slide scale rotate morph flip blur color-shift layout stagger parallax".split(
+    " "
+  )
+const core =
+  "gesture morph navigation 3d animation form-sheet glass webgpu menu stack tabs effect gallery popover sharing swift-ui tab-bar accessory blur buttons carousel colors context-menu footer game header iphone-duo live-activity module scroll search shaders skia slider text-input toast toolbar widgets zoom-transition".split(
+    " "
+  )
+const enrichmentKeys = [
+  "description",
+  "tags",
+  "libraries",
+  "platform",
+  "licence",
+  "sourceRef",
+  "interactions",
+  "motion",
+] as const
+const label = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const packageName = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/
+const licences = new Set<string>([...spdxIds, "unknown"])
+
+function agreesWithSource(source: URL, ref: Recording["sourceRef"]): boolean {
+  if (!["github.com", "gist.github.com"].includes(source.hostname))
+    return ref === null
+  if (!ref || ref.host !== source.hostname) return false
+  const [owner, repo, kind, ...tail] = source.pathname
+    .split("/")
+    .filter(Boolean)
+  if (ref.repo !== `${owner}/${repo}`) return false
+  if (!kind) return ref.ref === null && ref.path === null
+  if (kind === "tree" || kind === "blob") {
+    return (
+      !!ref.ref &&
+      [ref.ref, ref.path].filter(Boolean).join("/") === tail.join("/")
+    )
+  }
+  if (kind === "commits") return ref.ref === tail.join("/") && ref.path === null
+  if (kind === "pull")
+    return ref.ref === `refs/pull/${tail[0]}/head` && ref.path === null
+  return false
+}
+
+describe("Recording enrichment", () => {
+  it("documents the agreed vocabularies", () => {
+    expect([...CORE_TAGS].sort()).toEqual([...core].sort())
+    expect([...INTERACTIONS].sort()).toEqual([...interactions].sort())
+    expect([...MOTION].sort()).toEqual([...motion].sort())
+  })
+
+  it("checks enriched Recordings without requiring changes to legacy data", () => {
+    for (const r of allRecordings) {
+      if (!enrichmentKeys.some((key) => key in r)) continue
+      for (const key of enrichmentKeys)
+        expect(r[key], `${r.id}: ${key}`).toBeDefined()
+      expect(r.description, r.id).toMatch(/^[^.!?\n]+[.!?]$/)
+      expect(
+        r.description?.trim().split(/\s+/).length,
+        r.id
+      ).toBeLessThanOrEqual(25)
+      const tags = r.tags ?? []
+      expect(tags.length, r.id).toBeGreaterThanOrEqual(3)
+      expect(tags.length, r.id).toBeLessThanOrEqual(6)
+      expect(new Set(tags).size, r.id).toBe(tags.length)
+      for (const tag of tags) expect(tag, r.id).toMatch(label)
+      for (const [values, vocabulary] of [
+        [r.interactions, interactions],
+        [r.motion, motion],
+      ] as const) {
+        expect(Array.isArray(values), r.id).toBe(true)
+        expect(new Set(values).size, r.id).toBe(values?.length)
+        for (const value of values ?? [])
+          expect(vocabulary, r.id).toContain(value)
+      }
+      if (r.interactions?.includes("none"))
+        expect(r.interactions, r.id).toEqual(["none"])
+      if (r.libraries !== "unknown") {
+        expect(Array.isArray(r.libraries), r.id).toBe(true)
+        expect(r.libraries?.length, r.id).toBeGreaterThan(0)
+        for (const pkg of r.libraries ?? [])
+          expect(pkg, r.id).toMatch(packageName)
+      }
+      expect(r.platform, r.id).toMatch(
+        /^(?:unknown|(?:expo|bare-react-native)(?:-(?:ios|android))?)$/
+      )
+      expect(licences.has(r.licence ?? ""), `${r.id}: ${r.licence}`).toBe(true)
+      expect(
+        agreesWithSource(new URL(r.source), r.sourceRef),
+        `${r.id}: ${r.source}`
+      ).toBe(true)
+      if (r.sourceRef === null) {
+        expect([r.platform, r.licence, r.libraries], r.id).toEqual([
+          "unknown",
+          "unknown",
+          "unknown",
+        ])
+      }
+    }
+  })
+})
+
 // The three fields `pnpm assets:measure` writes. Absent is legal — a Recording
 // that has not been measured yet has none — but where a field is present it has
 // to be sane: this is what catches a write-back that landed a value in the
@@ -221,6 +329,26 @@ describe("asset paths", () => {
       )
       .map((recording) => `${recording.id}: ${recording.posterPath}`)
     expect(bad, `malformed Poster paths:\n${bad.join("\n")}`).toHaveLength(0)
+  })
+})
+
+it("exports every Recording with its original fields and four public URLs", async () => {
+  const { readFile } = await import("node:fs/promises")
+  const file = new URL("../public/catalogue.json", import.meta.url)
+  const rows = JSON.parse(await readFile(file, "utf8"))
+  const cdn = process.env.NEXT_PUBLIC_CDN_URL || "https://cdn.rnui.dev"
+
+  expect(Array.isArray(rows)).toBe(true)
+  expect(rows).toHaveLength(allRecordings.length)
+  allRecordings.forEach((recording, index) => {
+    const posterStem = recording.posterPath.slice(0, -".avif".length)
+    expect(rows[index], recording.id).toStrictEqual({
+      ...recording,
+      demoUrl: `${cdn}/${recording.demoPath}`,
+      posterUrl: `${cdn}/${recording.posterPath}`,
+      pageUrl: `https://www.rnui.dev/recording/${encodeURIComponent(recording.id)}`,
+      stillUrl: `${cdn}/${posterStem}.jpg`,
+    })
   })
 })
 

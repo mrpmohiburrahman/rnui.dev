@@ -57,6 +57,12 @@ export function SiteFooter() {
           >
             Repository <span aria-hidden="true">↗</span>
           </Link>
+          <a
+            href="/llms.txt"
+            className="text-[11.5px] text-acc underline underline-offset-3"
+          >
+            llms.txt &amp; MCP
+          </a>
         </div>
 
         {/* Column 3 — THIS DEVICE (Catalogue.dc.html:156-158). */}
