@@ -136,7 +136,7 @@ export function CataloguePage({
         : recordings,
     [bookmarkedOnly, bookmarks, recordings]
   )
-  const { sortedData, sort, setSort } = useSortedData(visible)
+  const { sortedData, sort, setSort, shuffle, shuffleCount } = useSortedData(visible)
 
   // The filter dock's `Show N recordings` names the count the grid actually
   // has on screen — page-capped, which is the first number in the result line
@@ -218,6 +218,10 @@ export function CataloguePage({
       <PlaybackOwner suspended={openRecording !== null}>
         <RecordingCardGrid
           sortedData={sortedData}
+          activeSort={sort}
+          changeSort={setSort}
+          shuffle={shuffle}
+          shuffleCount={shuffleCount}
           emptyState={emptyState}
           hero={showHero && stats ? <Hero {...stats} /> : undefined}
           heading={heading}

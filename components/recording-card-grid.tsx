@@ -11,7 +11,8 @@ import {
   type RecordingFacts,
 } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
-import { applySort, type SortType } from "@/hooks/use-sorted-data"
+import type { DisplayOrder, SortType } from "@/hooks/use-sorted-data"
+import { RotateCw, Shuffle } from "lucide-react"
 
 import { CatalogueEmpty, type EmptyState } from "./catalogue-empty"
 import { FilterChips } from "./filter-chips"
@@ -48,6 +49,10 @@ const GRID_CLASS =
   "grid grid-cols-[repeat(auto-fill,163px)] sm:grid-cols-[repeat(auto-fill,208px)] gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-7"
 
 export interface RecordingCardGridProps {
+  activeSort: DisplayOrder
+  changeSort: (next: SortType) => void
+  shuffle: () => void
+  shuffleCount: number
   sortedData?: Recording[]
   /**
    * Which panel to render when there is nothing to show, or null when the caller
@@ -102,6 +107,10 @@ export interface RecordingCardGridProps {
 }
 
 export const RecordingCardGrid: React.FC<RecordingCardGridProps> = ({
+  activeSort,
+  changeSort,
+  shuffle,
+  shuffleCount,
   sortedData,
   emptyState,
   children,
@@ -141,13 +150,8 @@ export const RecordingCardGrid: React.FC<RecordingCardGridProps> = ({
     Boolean
   ).length
 
-  const sort = searchParams.get("sort")
-  const activeSort: SortType =
-    sort === "top-voted" || sort === "top-viewed" ? sort : "recent"
-
-  const changeSort = (next: SortType) => {
-    applySort(next)
-  }
+  const shuffled = activeSort === "shuffled"
+  const ShuffleIcon = shuffled ? RotateCw : Shuffle
 
   // pushState rather than router.push: the App Router picks it up through
   // useSearchParams, so it costs no server render and no Firestore read, it does
@@ -220,7 +224,7 @@ export const RecordingCardGrid: React.FC<RecordingCardGridProps> = ({
           rather than removed: `6acf554` dropped the visible text on purpose and
           this keeps that, while the element it deleted along with the text is
           what gives the page its outline. */}
-      <div className="flex w-full items-baseline gap-4 pb-[11px] md:pb-[14px]">
+      <div className="flex w-full flex-wrap items-stretch gap-2.5 pb-[11px] md:pb-[14px]">
         {hero ? (
           <h2 className="sr-only">{heading}</h2>
         ) : (
@@ -238,6 +242,7 @@ export const RecordingCardGrid: React.FC<RecordingCardGridProps> = ({
             <button
               key={value}
               type="button"
+              aria-pressed={activeSort === value}
               onClick={() => changeSort(value)}
               className={cn(
                 "px-[9px] py-[5px] font-mono text-[9.5px] tracking-[0.08em]",
@@ -249,6 +254,22 @@ export const RecordingCardGrid: React.FC<RecordingCardGridProps> = ({
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={shuffle}
+          disabled={total < 2}
+          className={cn(
+            "inline-flex min-h-[30px] items-center gap-1.5 rounded-chip border px-2.5 font-mono text-[9.5px] tracking-[0.08em] focus-visible:outline focus-visible:outline-acc focus-visible:outline-offset-2 disabled:opacity-50",
+            shuffled ? "border-acc bg-acc-soft text-t1" : "border-line bg-field text-t2 hover:border-line2 hover:text-t1"
+          )}
+        >
+          <ShuffleIcon aria-hidden="true" size={12} className={shuffled ? "text-acc" : undefined} />
+          {shuffled ? "RESHUFFLE" : "SHUFFLE"}
+          {shuffled && <span aria-hidden="true" className="rounded border border-line bg-field px-1 font-mono text-[9px] text-acc">#{shuffleCount}</span>}
+        </button>
+        <span role="status" className="sr-only">
+          {shuffled ? `Shuffle ${shuffleCount}. Recordings are in random order.` : ""}
+        </span>
       </div>
       <div className="w-full">
         {/* No Suspense boundary. Nothing below here is async — every card

@@ -1,67 +1,64 @@
-// hooks/useSortedData.ts
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import type { Recording } from "@/data/recording"
 
 import { sortChanged } from "@/lib/analytics"
+import { shuffledCopy } from "@/lib/shuffled-copy"
 
 export type SortType = "recent" | "top-voted" | "top-viewed"
+export type DisplayOrder = SortType | "shuffled"
 
-// The sort is the address, not component state. Held in useState it was reset
-// by every facet link — a real navigation, which remounts the tree — and no
-// URL described "Top Voted", so the order could not be shared or reloaded.
-//
-// Exported so the header's sort segment (components/site-header.tsx) and the
-// hook below write the same URL and report the same event; the header has no
-// collection to sort, only the control that re-sorts the grid's, and they meet
-// at this one function.
-export function applySort(next: SortType): void {
-  // Reported on every use of the control: pressing the item that is already
-  // active is a visitor looking for something a re-sort was not going to give
-  // them, and a control that answers nothing is worth seeing in the numbers.
-  sortChanged(next)
-  const params = new URLSearchParams(window.location.search)
-  if (next === "recent") params.delete("sort")
-  else params.set("sort", next)
-  // `page` survives: sorting changes the order of the visible cards, not which
-  // Recordings match, and dropping it would collapse a loaded grid back to 48.
-  const query = params.toString()
-  window.history.replaceState(
-    null,
-    "",
-    query ? `?${query}` : window.location.pathname
-  )
+function writeSort(next: SortType) {
+  const url = new URL(window.location.href)
+  if (next === "recent") url.searchParams.delete("sort")
+  else url.searchParams.set("sort", next)
+  if (url.href !== window.location.href)
+    window.history.replaceState(null, "", url)
 }
 
-const useSortedData = (initialData: Recording[]) => {
-  const searchParams = useSearchParams()
-  const param = searchParams.get("sort")
-  const sort: SortType =
+export default function useSortedData(initialData: Recording[]) {
+  const param = useSearchParams().get("sort")
+  const urlSort: SortType =
     param === "top-voted" || param === "top-viewed" ? param : "recent"
+  const [mix, setMix] = useState<{
+    ranks: Map<string, number>
+    count: number
+  } | null>(null)
+  const sort: DisplayOrder = mix && urlSort === "recent" ? "shuffled" : urlSort
 
-  // replaceState, not router.replace: the sort is applied client-side, so a
-  // navigation would buy a server render and a whole-collection Firestore read
-  // for a reorder of cards already in hand. This is the pattern the grid's
-  // `page` already uses. Replace rather than push because a sort is a mode, not
-  // a step — Back should leave the page, not undo three toggles.
-  const setSort = (next: SortType) => applySort(next)
-
-  // Derived rather than held in state and written from an effect. The effect
-  // painted the unsorted list and corrected it on the next tick, and
-  // react-hooks/set-state-in-effect rejects it outright.
   const sortedData = useMemo(() => {
     const sorted = [...initialData]
-    if (sort === "top-voted") {
+    if (sort === "shuffled" && mix) {
+      // Use current records, not a snapshot of the old results or saved list.
+      const rank = (r: Recording) => mix.ranks.get(r.id) ?? Infinity
+      sorted.sort((a, b) => rank(a) - rank(b))
+    } else if (sort === "top-voted") {
       sorted.sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0))
     } else if (sort === "top-viewed") {
       sorted.sort((a, b) => (b.view_count || 0) - (a.view_count || 0))
     }
-    // "recent" sorts nothing: getRecordingsWithCounts already returns the catalogue
-    // ordered by created_at, newest first.
     return sorted
-  }, [sort, initialData])
+  }, [initialData, sort, mix])
 
-  return { sortedData, sort, setSort }
+  function setSort(next: SortType) {
+    setMix(null)
+    sortChanged(next)
+    writeSort(next)
+  }
+
+  function shuffle() {
+    if (sortedData.length < 2) return
+    const ranks = new Map(shuffledCopy(sortedData).map((r, i) => [r.id, i]))
+    // The URL keeps filters and pagination, but reload must restore Recent.
+    writeSort("recent")
+    setMix({ ranks, count: (sort === "shuffled" ? mix!.count : 0) + 1 })
+  }
+
+  return {
+    sortedData,
+    sort,
+    setSort,
+    shuffle,
+    shuffleCount: sort === "shuffled" ? mix!.count : 0,
+  }
 }
-
-export default useSortedData

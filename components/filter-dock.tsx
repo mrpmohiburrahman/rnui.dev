@@ -25,7 +25,7 @@ import * as Dialog from "@radix-ui/react-dialog"
 
 import { FILTER_KEYS } from "@/lib/catalogue-filters"
 import { cn } from "@/lib/utils"
-import type { SortType } from "@/hooks/use-sorted-data"
+import type { DisplayOrder, SortType } from "@/hooks/use-sorted-data"
 
 import { facetHref, reportFacetClick } from "./nav/catalogue-nav"
 
@@ -151,7 +151,7 @@ export function FilterDock({
   /** The count `Show N recordings` names: the number the grid has on screen,
    *  page-capped — the first number in the result line. */
   resultCount: number
-  sort: SortType
+  sort: DisplayOrder
   setSort: (next: SortType) => void
 }) {
   const searchParams = useSearchParams()
@@ -239,7 +239,7 @@ export function FilterDock({
           )}
         >
           <span aria-hidden="true">↕</span>{" "}
-          {SORTS.find((item) => item.value === sort)!.dock}
+          {sort === "shuffled" ? "Shuffled" : SORTS.find((item) => item.value === sort)!.dock}
         </button>
       </div>
 
