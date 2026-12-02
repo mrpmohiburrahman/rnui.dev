@@ -16,7 +16,7 @@ for (const viewport of [
       await expect(page.locator("footer")).not.toContainText(
         /Updated:|STUDIO (LIGHT|DARK)|#F4F4F1|#0A0B0D/i
       )
-      const shuffle = page.getByRole("button", { name: "Shuffle", exact: true })
+      const shuffle = page.getByRole("button", { name: "SHUFFLE", exact: true })
       const timeBox = await stamp.boundingBox()
       const buttonBox = await shuffle.boundingBox()
       expect(timeBox).not.toBeNull()
