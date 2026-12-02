@@ -14,6 +14,7 @@ const noArgs = z.strictObject({})
 const id = z
   .string()
   .regex(/^[0-9A-Z]{26}$/, "Use a 26-character Recording id from search.")
+  .describe("The 26-character recording ID from a search result.")
 const term = z
   .string()
   .trim()
@@ -21,10 +22,16 @@ const term = z
   .max(200)
   .regex(/[^\s-]/, "Use at least one keyword.")
 const searchInput = z.strictObject({
-  query: term,
-  category: term.optional(),
-  contributor: term.optional(),
-  tag: term.optional(),
+  query: term.describe(
+    "Keywords to match in the catalogue, such as animated tab bar."
+  ),
+  category: term
+    .optional()
+    .describe("Category name from list_categories, such as Buttons."),
+  contributor: term
+    .optional()
+    .describe("Contributor name from list_contributors."),
+  tag: term.optional().describe("One tag from a recording, such as drag."),
 })
 const facet = z.object({ name: z.string(), count: z.int().nonnegative() })
 const count = z.int().nonnegative().nullable()
@@ -146,7 +153,7 @@ function present(
       available: true,
       requiresSignIn: true,
       pageUrl: urls.pageUrl,
-      note: "A tested, version-safe build prompt is available on the Recording page after human sign-in in a browser. Build prompts are private and are not served through MCP.",
+      note: "The recording page offers a build prompt after sign-in. MCP does not return build prompts.",
       sourceWarning:
         "The free source URL points to the original GitHub repository and may fail to run due to React Native, Expo, Reanimated, or Skia version mismatches.",
     },

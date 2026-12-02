@@ -43,6 +43,7 @@ interface CataloguePageProps {
   /** Render the hero above the heading row. `/` sets it, `/products` and
    * `/bookmarks` do not (decision 10). */
   showHero?: boolean
+  sortAccessory?: ReactNode
   /** The three whole-catalogue counts the hero's stats row draws. Optional
    * because `/bookmarks` cannot supply them — this route is a client component
    * and counting here would pull the catalogue into a client chunk. */
@@ -90,6 +91,7 @@ export function CataloguePage({
   recordings,
   bookmarkedOnly = false,
   showHero = false,
+  sortAccessory,
   stats,
   perContributor,
   diagnosis,
@@ -222,6 +224,7 @@ export function CataloguePage({
           changeSort={setSort}
           shuffle={shuffle}
           shuffleCount={shuffleCount}
+          sortAccessory={sortAccessory}
           emptyState={emptyState}
           hero={showHero && stats ? <Hero {...stats} /> : undefined}
           heading={heading}

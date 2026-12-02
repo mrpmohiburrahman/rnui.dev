@@ -135,12 +135,18 @@ describe("catalogue MCP route", () => {
     expect(
       listing.tools.map((tool: { name: string }) => tool.name).sort()
     ).toEqual(["fetch", "list_categories", "list_contributors", "search"])
-    for (const tool of listing.tools)
+    for (const tool of listing.tools) {
       expect(tool).toMatchObject({
         annotations: { readOnlyHint: true, openWorldHint: false },
         inputSchema: { type: "object", additionalProperties: false },
         outputSchema: { type: "object" },
       })
+      for (const property of Object.values<{ description?: string }>(
+        tool.inputSchema.properties ?? {}
+      )) {
+        expect(property.description?.trim()).toBeTruthy()
+      }
+    }
     expect(getRecordings).not.toHaveBeenCalled()
   })
 

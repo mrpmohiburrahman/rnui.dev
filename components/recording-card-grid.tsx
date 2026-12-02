@@ -53,6 +53,7 @@ export interface RecordingCardGridProps {
   changeSort: (next: SortType) => void
   shuffle: () => void
   shuffleCount: number
+  sortAccessory?: React.ReactNode
   sortedData?: Recording[]
   /**
    * Which panel to render when there is nothing to show, or null when the caller
@@ -111,6 +112,7 @@ export const RecordingCardGrid: React.FC<RecordingCardGridProps> = ({
   changeSort,
   shuffle,
   shuffleCount,
+  sortAccessory,
   sortedData,
   emptyState,
   children,
@@ -267,6 +269,7 @@ export const RecordingCardGrid: React.FC<RecordingCardGridProps> = ({
           {shuffled ? "RESHUFFLE" : "SHUFFLE"}
           {shuffled && <span aria-hidden="true" className="rounded border border-line bg-field px-1 font-mono text-[9px] text-acc">#{shuffleCount}</span>}
         </button>
+        {sortAccessory}
         <span role="status" className="sr-only">
           {shuffled ? `Shuffle ${shuffleCount}. Recordings are in random order.` : ""}
         </span>

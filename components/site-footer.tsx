@@ -7,9 +7,7 @@
 
 import Link from "next/link"
 
-import { DARK_MODE_STAMP, LIGHT_MODE_STAMP } from "@/lib/mode-stamp"
 import { SIGNUP_HEADING } from "@/lib/sender-identity"
-import { formatUpdatedFull, lastCommitDate } from "@/components/last-updated"
 import NewsletterForm from "@/components/newsletter-form"
 
 const LEGAL_LINKS = [
@@ -65,14 +63,13 @@ export function SiteFooter() {
           </a>
         </div>
 
-        {/* Column 3 — THIS DEVICE (Catalogue.dc.html:156-158). */}
         <div className="flex flex-col gap-[5px]">
           <span className="pb-[2px] font-mono text-[9px] tracking-[0.14em] text-t3">
-            THIS DEVICE
+            SAVES AND VOTES
           </span>
           <span className="max-w-[300px] text-[11.5px] leading-[1.5] text-t2">
-            Your saves and votes are stored in this browser only. No account, no
-            sign-in, nothing synced between devices.
+            Sign in to see your saved recordings on other devices. This browser
+            remembers which recordings you voted for.
           </span>
         </div>
 
@@ -99,19 +96,6 @@ export function SiteFooter() {
           >
             Manage subscription <span aria-hidden="true">↗</span>
           </Link>
-        </div>
-
-        {/* Right block — the two-line mono stamp (Catalogue.dc.html:160-163).
-            Line one is the same relative time the header's counter uses,
-            uppercased with CSS rather than a second string, so the two cannot
-            disagree. Line two flips by the same `dark` class the mode toggle
-            flips on, not by reading the theme. */}
-        <div className="ml-auto font-mono text-[9.5px] leading-[1.6] text-t3 text-right">
-          <div className="uppercase">{formatUpdatedFull(lastCommitDate())}</div>
-          <div>
-            <span className="hidden dark:inline">{DARK_MODE_STAMP}</span>
-            <span className="inline dark:hidden">{LIGHT_MODE_STAMP}</span>
-          </div>
         </div>
       </div>
 

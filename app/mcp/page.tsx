@@ -67,8 +67,8 @@ export default function McpPage() {
             Connect to rnui.dev with MCP
           </h1>
           <p className="mt-4 max-w-lg text-base leading-7 text-t2">
-            Search the React Native UI catalogue from your AI client. Find
-            Recordings, Demos, and source links without leaving your project.
+            Search the React Native UI catalogue from your AI client.
+            Results include recordings, demos, and source links.
           </p>
         </div>
         <dl className="min-w-0 space-y-4 rounded-xl border border-line bg-field p-4 sm:p-5">

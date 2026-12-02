@@ -1,24 +1,34 @@
 import { expect, test } from "@playwright/test"
 
-// The date is a build-time JSON import, but an effect used to render
-// `Loading last updated date...` first — a string wider than the value that
-// replaced it, in a fixed-padding pill inside a flex row with nothing reserving
-// the width. The row shifted one render after the grid appeared.
-//
-// `request.get` rather than `page.goto`: it runs no JavaScript, so this reads what
-// the server actually sent, and the placeholder was the server's own first render.
-// The width the placeholder cost is deliberately not asserted here. Measuring it
-// means catching the page between paint and hydration, and every shape of that
-// tried so far — a `commit` navigation, held-back chunks — still measured after
-// the swap and so passed against the defect. What the row cannot shift by is
-// covered by this: with the final value in the first byte, there is no swap left.
-test("the served HTML carries the date, not a placeholder", async ({
-  request,
-}) => {
-  const html = await (await request.get("/")).text()
-
-  expect(html).not.toContain("Loading last updated date")
-  expect(html).toContain("Updated:")
-  // The formatted value itself, not just the label.
-  expect(html).toMatch(/\d+ (second|minute|hour|day|week|month|year)s? ago/)
-})
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 375, height: 812 },
+]) {
+  test(`the home page puts its update time beside the sort controls at ${viewport.width}px`, async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({ viewport, javaScriptEnabled: false })
+    try {
+      await page.goto("/")
+      const stamp = page.locator("main time[datetime]")
+      await expect(stamp).toHaveCount(1)
+      await expect(stamp).toHaveText(/^Updated: .+/)
+      await expect(page.locator("footer")).not.toContainText(
+        /Updated:|STUDIO (LIGHT|DARK)|#F4F4F1|#0A0B0D/i
+      )
+      const shuffle = page.getByRole("button", { name: "Shuffle", exact: true })
+      const timeBox = await stamp.boundingBox()
+      const buttonBox = await shuffle.boundingBox()
+      expect(timeBox).not.toBeNull()
+      expect(buttonBox).not.toBeNull()
+      if (viewport.width >= 768) {
+        expect(timeBox!.x).toBeGreaterThan(buttonBox!.x + buttonBox!.width)
+        expect(timeBox!.y).toBeLessThan(buttonBox!.y + buttonBox!.height)
+      } else {
+        expect(timeBox!.y).toBeGreaterThan(buttonBox!.y)
+      }
+    } finally {
+      await page.close()
+    }
+  })
+}

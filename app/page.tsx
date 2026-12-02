@@ -11,6 +11,7 @@ import {
 import { catalogueDiagnosis } from "@/lib/catalogue-filters"
 import { catalogueHeading } from "@/lib/catalogue-heading"
 import { CataloguePage } from "@/components/catalogue-page"
+import { formatUpdatedFull, lastCommitDate } from "@/components/last-updated"
 
 import { getRecordings, getTopViewCount } from "./actions/get-recordings"
 
@@ -20,6 +21,7 @@ async function Page({
   searchParams: Promise<{ search?: string }>
 }) {
   const params = await searchParams
+  const updatedAt = lastCommitDate()
 
   // The three counts are derived here, in the server component, where
   // allRecordings and the two getUnique* helpers live — exactly how
@@ -54,6 +56,15 @@ async function Page({
     <div className="max-w-full">
       <CataloguePage
         recordings={data}
+        sortAccessory={
+          <time
+            dateTime={updatedAt.toISOString()}
+            title={`Site update: ${updatedAt.toUTCString()}`}
+            className="basis-full self-center whitespace-nowrap font-mono text-[11px] text-t2 md:ml-auto md:basis-auto"
+          >
+            {formatUpdatedFull(updatedAt)}
+          </time>
+        }
         stats={stats}
         // The whole-catalogue map, because ?search= narrows `data` and a
         // Contributor count derived from a narrowed set is the size of the search.

@@ -7,7 +7,7 @@ import { SITE_ORIGIN } from "@/lib/site-origin"
 export const runtime = "nodejs"
 
 const serve = createMcpHandler(registerCatalogueTools, {
-  serverInfo: { name: "dev.rnui/catalogue", version: "1.0.0" },
+  serverInfo: { name: "dev.rnui/catalogue", version: "1.0.1" },
   cacheHints: {
     "tools/list": catalogueCache,
     "server/discover": catalogueCache,

@@ -88,11 +88,9 @@ export default function AboutPage() {
       <section className="mt-10">
         <h2 className="m-0 text-section text-t1">What this is</h2>
         <p className="mt-3 max-w-[520px] text-[13px] leading-[1.55] text-t2">
-          This is the place to see what a React Native component actually does
-          before you add it: each recording is played on a real device, and its
-          view and vote counts are public. The catalogue is maintained by the
-          community, for the community — the source is open, and every recording
-          names its contributor.
+          Watch React Native components in use before you add them to a project.
+          Each recording shows its contributor, view count, and vote count.
+          The catalogue source is public.
         </p>
       </section>
 
