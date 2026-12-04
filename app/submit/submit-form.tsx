@@ -374,8 +374,9 @@ export default function SubmitForm({
     // `compressed` is required, not merely expected: this is the guard that makes
     // "the compressed bytes are what the endpoint receives" true rather than
     // intended. Without it a visitor whose transcode failed could still submit.
-    if (hasErrors(found) || !file || !compressed) return
+    if (hasErrors(found) || !canSubmit || !file || !compressed) return
 
+    setToken("")
     setStatus("submitting")
     setServerMessage("")
 
@@ -391,6 +392,7 @@ export default function SubmitForm({
         SUBMISSION_FIELD.contributor,
         canonicaliseContributor(values.contributor, contributors)
       )
+      body.set(SUBMISSION_FIELD.email, values.email.trim())
       body.set(SUBMISSION_FIELD.github, values.github.trim())
       body.set(SUBMISSION_FIELD.linkedin, values.linkedin.trim())
       body.set(SUBMISSION_FIELD.twitter, values.twitter.trim())
@@ -423,10 +425,6 @@ export default function SubmitForm({
       setServerMessage(
         err instanceof Error ? err.message : "The submission could not be sent."
       )
-    } finally {
-      // Tokens are single-use, so this is what makes a retry work at all:
-      // without it the second attempt sends a token already spent and is refused
-      // with `timeout-or-duplicate`, which reads to a visitor as a broken form.
       turnstile.current?.reset()
     }
   }
@@ -436,7 +434,11 @@ export default function SubmitForm({
   // visitor is never shown a Submit control with nothing to send, and a finished
   // transcode, so pressing it can only ever send the compressed Demo.
   const canSubmit =
-    Boolean(compressed) && Boolean(token) && !busy && !compressing
+    Boolean(compressed) &&
+    Boolean(token) &&
+    !busy &&
+    !compressing &&
+    status !== "done"
 
   return (
     <div className="max-w-[720px]">
@@ -738,7 +740,7 @@ export default function SubmitForm({
         {/* Rendered only once the transcode has produced the file that will be
             sent, so the token is minted when it can still be spent. See the note
             at the top of this file. */}
-        {compressed && !errors.fileBytes && (
+        {status !== "done" && compressed && !errors.fileBytes && (
           <div className="mt-[12px]">
             <TurnstileWidget ref={turnstile} onToken={setToken} />
           </div>

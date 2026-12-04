@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import {
   interpretSiteverify,
@@ -43,6 +43,15 @@ describe("interpretSiteverify", () => {
     ).toEqual({ ok: false, reason: "timeout-or-duplicate" })
   })
 
+  it("does not log arbitrary verifier text in a refusal reason", () => {
+    expect(
+      interpretSiteverify(
+        { success: false, "error-codes": ["private fixture"] },
+        HOSTNAMES
+      )
+    ).toEqual({ ok: false, reason: "not-successful" })
+  })
+
   it("refuses a token minted for a different action", () => {
     // A token minted for another surface is a perfectly real token. Accepting it
     // would let a challenge solved on one form be spent on another.
@@ -55,6 +64,17 @@ describe("interpretSiteverify", () => {
     expect(
       interpretSiteverify({ ...passing(), hostname: "evil.example" }, HOSTNAMES)
     ).toEqual({ ok: false, reason: "hostname-mismatch" })
+  })
+
+  it("requires the exact form host, including www", () => {
+    const www = { ...passing(), hostname: "www.rnui.dev" }
+    expect(interpretSiteverify(www, HOSTNAMES)).toEqual({
+      ok: false,
+      reason: "hostname-mismatch",
+    })
+    expect(interpretSiteverify(www, new Set(["www.rnui.dev"]))).toEqual({
+      ok: true,
+    })
   })
 
   it("refuses a success carrying no hostname rather than trusting it", () => {
@@ -97,6 +117,34 @@ describe("verifyTurnstile fails closed when unconfigured", () => {
   afterEach(() => {
     restore("TURNSTILE_SECRET_KEY", saved.secret)
     restore("TURNSTILE_HOSTNAMES", saved.hostnames)
+    vi.unstubAllGlobals()
+  })
+
+  it.each(["not JSON", "null", '{"success":false,"error-codes":{}}'])(
+    "refuses an unreadable verifier response (%s)",
+    async (body) => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(body)))
+      await expect(verifyTurnstile("fixture")).resolves.toMatchObject({
+        ok: false,
+      })
+    }
+  )
+
+  it("refuses a network failure without logging the fetch exception", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new Error("fixture secret"))
+    )
+    const log = vi.spyOn(console, "error").mockImplementation(() => {})
+    try {
+      await expect(verifyTurnstile("fixture")).resolves.toEqual({
+        ok: false,
+        reason: "siteverify-unreachable",
+      })
+      expect(log.mock.calls.flat().join(" ")).not.toContain("fixture secret")
+    } finally {
+      log.mockRestore()
+    }
   })
 
   it("refuses without a secret instead of falling through to the handler", async () => {

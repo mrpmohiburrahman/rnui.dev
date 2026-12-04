@@ -50,7 +50,6 @@ import { writeSubmissionConsent } from "@/lib/submission-consent-firestore"
 import {
   DEMO_FIELD,
   hasErrors,
-  MAX_DEMO_BYTES,
   parseSubmissionForm,
   validateSubmission,
 } from "@/lib/submission-form"
@@ -144,9 +143,10 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const uploaded = asFile(form.get(DEMO_FIELD))
 
+  const token = form.get(TURNSTILE_FIELD)
   const verdict = await verifyTurnstile(
-    String(form.get(TURNSTILE_FIELD) ?? ""),
-    ip
+    typeof token === "string" ? token : "",
+    ip === "unknown" ? undefined : ip
   )
   if (!verdict.ok) {
     console.error(`submit: turnstile refused the request, ${verdict.reason}`)

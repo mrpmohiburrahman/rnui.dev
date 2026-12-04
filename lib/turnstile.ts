@@ -30,6 +30,16 @@
 import { SUBMIT_ACTION } from "@/lib/turnstile-shared"
 
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+// The route logs refusal reasons. Never pass arbitrary response text to it.
+const KNOWN_ERRORS = new Set([
+  "missing-input-secret",
+  "invalid-input-secret",
+  "missing-input-response",
+  "invalid-input-response",
+  "bad-request",
+  "timeout-or-duplicate",
+  "internal-error",
+])
 
 export type TurnstileVerdict = { ok: true } | { ok: false; reason: string }
 
@@ -80,7 +90,11 @@ export function interpretSiteverify(
   if (result.success !== true) {
     return {
       ok: false,
-      reason: (result["error-codes"] ?? []).join(",") || "not-successful",
+      reason: Array.isArray(result["error-codes"])
+        ? result["error-codes"]
+            .filter((code) => KNOWN_ERRORS.has(code))
+            .join(",") || "not-successful"
+        : "not-successful",
     }
   }
   if (result.action !== SUBMIT_ACTION) {
@@ -139,10 +153,13 @@ export async function verifyTurnstile(
     res = await fetch(SITEVERIFY, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
       body,
     })
-  } catch (err) {
-    console.error("turnstile: siteverify request failed", err)
+  } catch {
+    // The route logs the verdict, never a request, token, or fetch exception.
     return { ok: false, reason: "siteverify-unreachable" }
   }
 
@@ -150,8 +167,9 @@ export async function verifyTurnstile(
     return { ok: false, reason: `siteverify-http-${res.status}` }
   }
 
-  return interpretSiteverify(
-    (await res.json()) as SiteverifyResponse,
-    hostnames
-  )
+  try {
+    return interpretSiteverify(await res.json(), hostnames)
+  } catch {
+    return { ok: false, reason: "siteverify-invalid-response" }
+  }
 }

@@ -208,6 +208,18 @@ describe("POST /api/submit, the path that works", () => {
     expect(consent.at).toBeInstanceOf(Date)
   })
 
+  it("sends only the verifier fields to Siteverify", async () => {
+    const net = stubNetwork()
+    await POST(submit())
+    const check = net.calls.find((call) => call.url === SITEVERIFY)!
+    expect(check.init.method).toBe("POST")
+    expect(Object.fromEntries(check.init.body as URLSearchParams)).toEqual({
+      secret: TURNSTILE_SECRET,
+      response: VALID[TURNSTILE_FIELD],
+      remoteip: "203.0.113.9",
+    })
+  })
+
   it("writes no consent record before the object exists", async () => {
     // Ordering, asserted directly: the call order is the claim being made.
     const net = stubNetwork()
@@ -221,13 +233,28 @@ describe("POST /api/submit, the path that works", () => {
   it("is 'unknown' rather than empty when there is no forwarding header", async () => {
     // firestore.rules requires an `ip` string, so "" would be refused by the
     // database rather than at the edge, a failure with no useful log line.
-    stubNetwork()
+    const net = stubNetwork()
     await POST(submit({}, { ip: null }))
     expect(writeConsent.mock.calls[0][1].ip).toBe("unknown")
+    const body = net.calls[0].init.body as URLSearchParams
+    expect(body.has("remoteip")).toBe(false)
   })
 })
 
 describe("POST /api/submit, nothing is stored unless everything passed", () => {
+  it("does not verify a file in place of the token", async () => {
+    const net = stubNetwork()
+    const body = await submit().formData()
+    body.set(TURNSTILE_FIELD, demo())
+    const result = await POST(
+      new Request("https://rnui.dev/api/submit", { method: "POST", body })
+    )
+    expect(result.status).toBe(403)
+    expect(net.calls).toHaveLength(0)
+    expect(writeConsent).not.toHaveBeenCalled()
+    expect(sendMail).not.toHaveBeenCalled()
+  })
+
   it("refuses a failed challenge, and stores nothing", async () => {
     const net = stubNetwork({
       turnstile: { success: false, "error-codes": ["timeout-or-duplicate"] },
