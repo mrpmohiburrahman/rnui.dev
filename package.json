@@ -113,6 +113,7 @@
     "encoding": "^0.1.13",
     "eslint": "^9.17.0",
     "eslint-config-next": "16.1.1",
+    "happy-dom": "20.12.0",
     "husky": "^9.1.7",
     "path": "^0.12.7",
     "postcss": "^8",

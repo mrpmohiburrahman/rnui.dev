@@ -452,6 +452,67 @@ test("the panel sits 64px down, 1080px wide, horizontally centred", async ({
   await expect(panel).toHaveCSS("border-radius", "18px")
 })
 
+test("the whole Demo fits below the modal header without scrolling", async ({
+  page,
+}) => {
+  // Layout does not depend on the CDN, counters, or the contents of a poster.
+  await page.route("**/thumbnails/**", (route) => route.abort())
+  await page.route("**/*", (route) =>
+    route.request().method() === "POST" ? route.abort() : route.fallback()
+  )
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1920, height: 1080 })
+  await page.goto("/products?category=Tab%20bars")
+  await page
+    .getByRole("link", { name: "Expandable Bottom Tabs", exact: true })
+    .click()
+  const panel = page.getByRole("dialog")
+  await expect(panel).toBeVisible()
+  for (const [width, height] of [
+    [1920, 1080],
+    [2180, 1150],
+    [1680, 950],
+    [1568, 923],
+    [1280, 720],
+    [768, 1024],
+    [390, 844],
+    [320, 568],
+    [844, 390],
+    [568, 320],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect
+      .poll(
+        () =>
+          panel.locator(".detail-media").evaluate((media) => {
+            const body = media.closest(".recording-overlay-body")!
+            const frame = media.getBoundingClientRect()
+            const visible = body.getBoundingClientRect()
+            const dialog = body.closest('[role="dialog"]')!.getBoundingClientRect()
+            const viewport = window.visualViewport!
+            const bottomEdge = document.elementFromPoint(
+              frame.left + frame.width / 2,
+              frame.bottom - 2
+            )
+            return (
+              dialog.top >= viewport.offsetTop - 1 &&
+              dialog.bottom <= viewport.offsetTop + viewport.height + 1 &&
+              media.contains(bottomEdge) &&
+              frame.height > 0 &&
+              frame.width > 0 &&
+              body.scrollTop === 0 &&
+              frame.top >= visible.top - 1 &&
+              frame.bottom <= Math.min(innerHeight, visible.bottom) + 1 &&
+              frame.left >= visible.left - 1 &&
+              frame.right <= Math.min(innerWidth, visible.right) + 1
+            )
+          }),
+        { message: `Demo must fit at ${width} × ${height}` }
+      )
+      .toBe(true)
+  }
+})
+
 // A filtered route hands CataloguePage a filtered set, so a Contributor total
 // counted from it is the size of the filter. It read "N of the 277" with an N
 // of the filter and a See-all link that landed on a different number.
@@ -618,23 +679,16 @@ test.describe("reduced motion", () => {
   })
 })
 
-// The standalone /recording/<id> route's media chrome (ticket 09 step 3): the
-// labels are CSS ::before content on the detail chrome, read off the
-// pseudo-element the way home.spec.ts:234-237 reads the tile's.
-test("the media centre label reads STILL FRAME with a PAUSED pip before any click", async ({
+test("the detail shows no status caption or playback toolbar", async ({
   page,
 }) => {
-  await page.route("**/demo/**", (route) => route.abort())
   await page.goto(`/recording/${known.id}`)
-
-  const label = await page
-    .locator(".detail-media-center")
-    .evaluate((el) => getComputedStyle(el, "::after").content)
-  expect(label).toContain("STILL FRAME")
-  const pip = await page
-    .locator(".detail-pip")
-    .evaluate((el) => getComputedStyle(el, "::before").content)
-  expect(pip).toContain("PAUSED")
+  await expect(page.locator(".detail-media")).toBeVisible()
+  await expect(
+    page.locator(
+      ".detail-media-center, .detail-pip, .detail-noaudio, .detail-media-strip, .detail-media video[controls]"
+    )
+  ).toHaveCount(0)
 })
 
 // Step 13: the route shows none of the overlay chrome, and its arrows do

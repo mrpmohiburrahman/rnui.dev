@@ -1,9 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// The catalogue's size, read from the data. See the note in headings.spec.ts:
-// these result lines were pinned to 277 and went red when the catalogue passed it.
-import { allRecordings } from "../../data/catalogue"
-
 // Kept in step with PAGE_SIZE in components/recording-card-grid.tsx, the same
 // way tests/e2e/pagination.spec.ts states it.
 const PAGE_SIZE = 48
@@ -80,9 +76,8 @@ test("home page renders catalog and search", async ({ page }) => {
 // a Demo that mounted, loaded, decoded a frame and never moved. Only currentTime
 // advancing distinguishes playback from a still frame — and nothing is clicked
 // here any more: the tile autoplays because it is on screen.
-test("the Demos on screen play themselves, five at a time", async ({
-  page,
-}) => {
+test("every visible Demo plays, including the sixth", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1800 })
   await page.goto("/")
 
   const first = page.locator("video").first()
@@ -94,19 +89,14 @@ test("the Demos on screen play themselves, five at a time", async ({
     })
     .toBeGreaterThan(0)
 
-  const state = await tiles(page)
-  const onScreen = state.filter((tile) => tile.onScreen)
-  const started = state.filter((tile) => tile.playing)
-
-  expect(started.length).toBeGreaterThan(0)
-  expect(started.length).toBeLessThanOrEqual(5)
-
-  // The cap is granted in document order, which is visual order: the grid sets
-  // no `order` and is not `dense`. So the playing tiles are exactly the first
-  // five on screen, never a scattered five.
-  expect(started.map((tile) => tile.index)).toEqual(
-    onScreen.slice(0, 5).map((tile) => tile.index)
-  )
+  await expect
+    .poll(async () => (await tiles(page)).filter((t) => t.onScreen).length)
+    .toBeGreaterThan(5)
+  await expect
+    .poll(async () =>
+      (await tiles(page)).filter((t) => t.playing !== t.onScreen)
+    )
+    .toEqual([])
 })
 
 // preload="none" plus play-on-grant is what makes a Demo cost nothing until it
@@ -123,10 +113,10 @@ test("a Demo is fetched only once its tile is on screen", async ({ page }) => {
   await expect.poll(() => playing(page)).not.toHaveLength(0)
   await page.waitForTimeout(1_500)
 
-  // One page renders 48 tiles. Only the granted five have asked for anything.
+  // Only visible Demos should fetch bytes. Others must wait until scrolling.
   await expect(page.getByTestId("demo")).toHaveCount(48)
   expect(demos.size).toBeGreaterThan(0)
-  expect(demos.size).toBeLessThanOrEqual(5)
+  expect(demos.size).toBeLessThan(PAGE_SIZE)
 
   // …and the rest arrive on the way down rather than never.
   const nearTop = demos.size
@@ -168,9 +158,20 @@ test("opening the overlay stops every Demo behind it", async ({ page }) => {
   await page.getByRole("heading", { level: 3 }).first().click()
   await expect(page.getByRole("dialog")).toBeVisible()
 
-  // Zero, not fewer: five Demos decoding behind a tint is five decodes nobody
-  // can see. The panel's own <video> is click-to-play, so it adds none.
-  await expect.poll(() => playing(page)).toHaveLength(0)
+  // The panel can play. Only the grid behind it must stop.
+  await expect
+    .poll(() =>
+      page
+        .locator("video")
+        .evaluateAll(
+          (videos) =>
+            videos.filter(
+              (v) =>
+                !v.closest('[role="dialog"]') && !(v as HTMLVideoElement).paused
+            ).length
+        )
+    )
+    .toBe(0)
 
   await page.keyboard.press("Escape")
   await expect(page.getByRole("dialog")).toHaveCount(0)

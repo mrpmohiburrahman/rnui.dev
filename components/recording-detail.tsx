@@ -22,38 +22,19 @@ import {
   voteCast,
   type RecordingFacts,
 } from "@/lib/analytics"
-import { cn } from "@/lib/utils"
-import { decrementVoteCount } from "@/app/actions/decrement-vote-count"
-import { incrementVoteCount } from "@/app/actions/increment-vote-count"
-
-import InteractiveVideo, { type MediaState } from "./interactive-video"
-import { countView, PlaybackOwner } from "./playback-owner"
-import { PromptModal } from "./prompt-modal"
-import { RecordingCard } from "./recording-card"
-
-/** Turn a measured width÷height aspect (ticket 03) into the "a:b" the media
- * chrome reads — 0.5625 becomes 9:16. The mock drew 9:16 everywhere; the real
- * Recordings are not all 9:16, so the label is derived from the measurement the
- * same way the box's height is, rather than copied (ticket 09 step 3). */
-export function formatAspect(aspect: number): string {
-  let best: [number, number] = [9, 16]
-  let bestErr = Infinity
-  for (let b = 1; b <= 16; b++) {
-    const a = Math.round(aspect * b)
-    if (a < 1 || a > 16) continue
-    const err = Math.abs(a / b - aspect)
-    if (err < bestErr) {
-      bestErr = err
-      best = [a, b]
-    }
-  }
-  return `${best[0]}:${best[1]}`
-}
-
 /** The Contributor block avatar's initials. Lives in lib/ so the server-rendered
  *  /aboutus page can call it too (a client component cannot be imported from a
  *  server component); imported here for use and re-exported for the tests. */
 import { contributorInitials } from "@/lib/contributor-initials"
+import { cn } from "@/lib/utils"
+import { decrementVoteCount } from "@/app/actions/decrement-vote-count"
+import { incrementVoteCount } from "@/app/actions/increment-vote-count"
+
+import InteractiveVideo from "./interactive-video"
+import { countView, PlaybackOwner } from "./playback-owner"
+import { PromptModal } from "./prompt-modal"
+import { RecordingCard } from "./recording-card"
+
 export { contributorInitials } from "@/lib/contributor-initials"
 export function RecordingDetail({
   recording,
@@ -159,16 +140,7 @@ export function RecordingDetail({
     recordingOpened(facts, "url")
   }, [countsOwnOpen, recording.id, facts])
 
-  // The media chrome keys off the same object InteractiveVideo holds, so a label
-  // can never claim PLAYING over a box that is not. `aspect` measured by
-  // assets:measure; the 9/16 fallback keeps an unmeasured Recording from
-  // colliding with its label (which selects by the same measured aspect).
-  const [media, setMedia] = useState<MediaState>({
-    playing: false,
-    failed: false,
-  })
   const [promptOpen, setPromptOpen] = useState(false)
-
   // The displayed vote count follows the Recording with this visitor's clicks
   // added on top, the same pattern the tile works out in full
   // (components/recording-card.tsx:48-71): counts arriving from the server
@@ -229,11 +201,6 @@ export function RecordingDetail({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [keyboardControls, handleSave, handleVote])
 
-  const aspectStr =
-    recording.aspect && recording.aspect > 0
-      ? formatAspect(recording.aspect)
-      : "9:16"
-  const seconds = Math.round((recording.durationMs ?? 0) / 1000)
   const tileHue = recording.hue ?? 175
   const viewCount = recording.view_count ?? 0
 
@@ -245,12 +212,6 @@ export function RecordingDetail({
     topViewCount > 0 ? Math.round((viewCount / topViewCount) * 100) : 0
   const fillWidth = Math.max(4, viewPct)
 
-  const mediaState = media.failed
-    ? "failed"
-    : media.playing
-      ? "playing"
-      : "still"
-
   return (
     <div className="flex flex-col lg:flex-row gap-5 lg:gap-10">
       {/* Media column. A fixed-width column with the box's height declared from
@@ -259,16 +220,18 @@ export function RecordingDetail({
       <div
         className={cn(
           // 358 phone, 380 overlay, 414 page — Detail.dc.html:132's `mW`.
-          "w-[358px] max-w-full flex-none sm:w-[380px]",
+          "detail-media-column w-[358px] max-w-full flex-none sm:w-[380px]",
           form === "page" && "lg:w-[414px]"
         )}
+        style={
+          { "--demo-aspect": recording.aspect || 9 / 16 } as React.CSSProperties
+        }
       >
         <div
-          data-state={mediaState}
           className="detail-media relative overflow-hidden rounded-[16px] lg:rounded-[20px] bg-plinth shadow-media w-full"
           style={
             {
-              aspectRatio: String(recording.aspect ?? 9 / 16),
+              aspectRatio: "var(--demo-aspect)",
               "--tile-hue": tileHue,
             } as React.CSSProperties
           }
@@ -279,26 +242,14 @@ export function RecordingDetail({
           <span className="detail-hatch" />
           <span className="detail-notch" />
           <InteractiveVideo
+            key={recording.id}
             src={recording.demoPath}
             facts={facts}
             className="w-full h-full"
             poster={recording.posterPath}
             caption={`video demo of ${recording.caption}`}
             loop
-            onStateChange={setMedia}
           />
-          {/* Chrome over the media. pointer-events-none so it never sits between
-              a visitor and the play control. */}
-          <div className="pointer-events-none absolute inset-0">
-            <span className="detail-media-center font-mono">{aspectStr}</span>
-            <span className="detail-pip font-mono" aria-hidden />
-            <span className="detail-noaudio font-mono" aria-hidden>
-              NO AUDIO TRACK
-            </span>
-          </div>
-        </div>
-        <div className="detail-media-strip font-mono">
-          CAPTURED ON DEVICE · {seconds}S LOOP · SILENT
         </div>
       </div>
 
@@ -495,14 +446,9 @@ export function RecordingDetail({
                 the Tile draws 14.5/1.32, and none of the ▲ / ◇ Save / Repo ↗
                 row, which left each card 102px short of the drawn one.
 
-                `<PlaybackOwner suspended>`: the card mounts a Demo and
-                usePlaybackOwner throws with no provider above it, and the
-                standalone page has none. Suspended grants nothing, so both
-                cards hold their Poster — which is the state the drawing gives
-                them (`state:'paused'`, Detail.dc.html:111-112). Inside the
-                overlay this nests within the catalogue's own owner, itself
-                already suspended while the overlay is open. */}
-            <PlaybackOwner suspended>
+                The related cards use their own visibility observer. The catalogue
+               behind an open overlay remains suspended. */}
+            <PlaybackOwner>
               <div className="flex gap-3.5">
                 {more.map((related) => (
                   <div key={related.id} className="w-[150px] lg:w-[140px]">

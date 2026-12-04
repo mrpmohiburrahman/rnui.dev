@@ -6,6 +6,10 @@ The counts already in Firestore carry forward unchanged. `view_count` therefore 
 
 The site already has a signal for interest — votes. Having `view_count` measure interest as well would have measured the same thing twice. Reach and interest are different questions, and the catalogue is better served by asking both.
 
+## Playback update, 2026-12-04
+
+The five-Demo limit left visible Demos paused on large screens. Each visible Demo can now play, including on the detail page. A hidden tab, an open overlay above the grid, or a reduced-motion preference stops automatic playback. The watch threshold and the session limit for each Recording do not change.
+
 ## Considered options
 
 - **Count every autoplay, with no threshold.** Simplest, and literally true — the recording did play. But one fast scroll through a page of 48 tiles registers dozens of views, and the number stops distinguishing watched from scrolled past. "Most viewed" degrades into "whatever sits near the top of page one", which is self-reinforcing: the highest-ranked Entries autoplay most, so they rank higher still.

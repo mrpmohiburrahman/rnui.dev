@@ -572,6 +572,40 @@ html {
   }
 }
 
+.recording-overlay {
+  --panel-top: max(env(safe-area-inset-top), min(8vh, 64px));
+  --panel-bottom: max(env(safe-area-inset-bottom), min(4vh, 32px));
+  /* The fixed insets keep the panel inside the window at every document zoom. */
+  top: var(--panel-top);
+  bottom: var(--panel-bottom);
+  max-width: calc(100% - 2 * max(16px, env(safe-area-inset-left), env(safe-area-inset-right)));
+}
+
+.recording-overlay-body {
+  /* The content box excludes the actual header, padding and scrollbars. */
+  container-type: size;
+}
+
+.recording-overlay .detail-media-column {
+  width: min(100%, 380px, calc(100cqh * var(--demo-aspect)));
+  align-self: center;
+}
+
+@media (max-width: 639px), (max-height: 500px) {
+  .recording-overlay {
+    --panel-top: max(8px, env(safe-area-inset-top));
+    --panel-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 1024px) {
+  .recording-overlay .detail-media-column {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+  }
+}
+
 /* The state chip, Ticket 07 step 5 (Tile.dc.html:26-28, 102-105). Its text is
    CSS `::before` rather than DOM text on purpose: the resting label reads
    `❙❙ PAUSED` for one visitor and `❙❙ STILLS ONLY` for another, and a text
@@ -615,131 +649,6 @@ html {
   .tile-media .state-chip::before,
   .tile-media[data-playing] .state-chip::before {
     content: "❙❙ STILLS ONLY";
-  }
-}
-
-/* The Recording detail's media chrome, Ticket 09 step 3 (Detail.dc.html:35-38).
-   The centre label's static prefix (the measured aspect, e.g. `9:16`) is a React
-   text node; the state suffix and the pip are CSS `::before`/`::after` content,
-   keyed on the box's own `data-state` — playing / failed / still — which the
-   component derives from the <video> it holds. Same shape as the tile's state
-   chip: the reduced-motion variant would otherwise be a hydration mismatch
-   (generated content is invisible to React), and `data-state` is client-only,
-   set after a click or an error.
-
-   `still` is the default; the repeated `data-state="still"` selectors below exist
-   so the reduced-motion block can override them with a media query. */
-.detail-media-center {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.5);
-  text-align: center;
-  white-space: nowrap;
-}
-
-/* Clear of the play control, which only exists in the `still` state — the
-   drawing has no such control (its media is always live), so it centres this
-   caption on the box and nothing contends for the middle. Here a 40px circle
-   sits dead centre and the caption ran straight under it: measured on the page
-   form, caption x139-276 / y442-455 against the circle's x187-227 / y429-469.
-
-   20 clears the circle's half-height, 10 is the gap, 6 is the caption's own
-   half-height. In `playing` and `failed` the control is gone and the caption
-   stays exactly where the drawing puts it. */
-.detail-media[data-state="still"] .detail-media-center {
-  transform: translate(-50%, calc(-50% + 36px));
-}
-
-.detail-media-center::after {
-  content: " · STILL FRAME";
-}
-
-.detail-media[data-state="playing"] .detail-media-center::after {
-  content: " · PLAYING · MUTED · LOOPING";
-}
-
-.detail-media[data-state="failed"] .detail-media-center::after {
-  content: " · UNAVAILABLE";
-}
-
-.detail-pip {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  font-size: 9px;
-  letter-spacing: 0.13em;
-  padding: 5px 8px;
-  border-radius: 7px;
-  background: rgba(4, 6, 10, 0.62);
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.detail-pip::before {
-  content: "❙❙ PAUSED";
-}
-
-.detail-media[data-state="playing"] .detail-pip {
-  background: rgba(111, 227, 204, 0.2);
-  color: #8ff0dc;
-}
-
-.detail-media[data-state="playing"] .detail-pip::before {
-  content: "● LIVE";
-}
-
-.detail-media[data-state="failed"] .detail-pip {
-  display: none;
-}
-
-.detail-noaudio {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  font-size: 9px;
-  letter-spacing: 0.13em;
-  padding: 5px 8px;
-  border-radius: 7px;
-  background: rgba(4, 6, 10, 0.6);
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.detail-media-strip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-top: 10px;
-  font-size: 9px;
-  letter-spacing: 0.11em;
-  color: var(--t3);
-}
-
-/* Under reduced motion the box shows stills only, whatever its data-state — a
-   press is allowed to play, but the chrome says the still it arrived on
-   (`Specimen.dc.html:95`: "all durations 0ms", and poster-only tiles). Placed
-   last so it wins over the playing rules above. */
-@media (prefers-reduced-motion: reduce) {
-  .detail-media .detail-media-center::after,
-  .detail-media[data-state="playing"] .detail-media-center::after {
-    content: " · STILLS ONLY";
-  }
-
-  .detail-media .detail-pip,
-  .detail-media[data-state="playing"] .detail-pip {
-    background: rgba(4, 6, 10, 0.62);
-    color: rgba(255, 255, 255, 0.72);
-  }
-
-  .detail-media .detail-pip::before,
-  .detail-media[data-state="playing"] .detail-pip::before {
-    content: "❙❙ STILLS ONLY";
-  }
-
-  .detail-media[data-state="failed"] .detail-pip {
-    display: none;
   }
 }
 

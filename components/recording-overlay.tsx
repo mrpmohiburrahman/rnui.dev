@@ -18,7 +18,11 @@ import type { Recording } from "@/data/recording"
 import * as Dialog from "@radix-ui/react-dialog"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 
-import { recordingFacts, recordingOpened, type RecordingFacts } from "@/lib/analytics"
+import {
+  recordingFacts,
+  recordingOpened,
+  type RecordingFacts,
+} from "@/lib/analytics"
 
 import { countView } from "./playback-owner"
 import { RecordingDetail } from "./recording-detail"
@@ -89,6 +93,12 @@ export function RecordingOverlay({
   // no tabIndex, so a mouse open leaves focus on <body>. The tile that was open
   // at the moment of closing — which after an arrow step is not the tile that
   // opened it — carries data-recording-id.
+  const panelBody = useRef<HTMLDivElement>(null)
+  const recordingId = recording?.id
+  useEffect(() => {
+    if (panelBody.current) panelBody.current.scrollTop = 0
+  }, [recordingId])
+
   const lastId = useRef<string | null>(null)
   useEffect(() => {
     if (recording) lastId.current = recording.id
@@ -208,28 +218,10 @@ export function RecordingOverlay({
                 }
               }}
             >
-              {/* Top-aligned panel, positioned by itself: `top-16` is step 9's
-                  64px, and `left-1/2` with `x: "-50%"` is its horizontal centre.
-                  The `x` is repeated across all three motion states for the
-                  reason step 9 records — framer writes `transform` wholesale, so
-                  a Tailwind `-translate-x-1/2` would be wiped the moment `y`
-                  animates. What went, and only what went, is the vertical
-                  centring: `top-1/2` and `y: "-50%"`.
-
-                  `max-h` plus the body's own scroll keeps a tall Recording
-                  reachable without the panel losing its 18px corners; Radix
-                  already whitelists this subtree for wheel and touch while the
-                  page behind it is locked.
-
-                  The max-h reserves 96px, not the 64px the top alone spends:
-                  64 above plus a 32px margin below, so the panel never touches
-                  the viewport's bottom edge and its lower corners stay fully
-                  visible instead of clipping against it.
-
-                  The bar (context, legend, close) is first in the DOM so Radix
-                  focuses the close button on open. */}
+              {/* Framer owns the horizontal translation, including during entry and exit.
+                  The fixed header leaves the rest of the panel to the scrollable body. */}
               <motion.div
-                className="fixed left-1/2 top-16 z-50 w-[1080px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-96px)] rounded-[18px] border border-line2 bg-panel shadow-e2 overflow-hidden flex flex-col"
+                className="recording-overlay fixed left-1/2 z-50 w-[1080px] rounded-[18px] border border-line2 bg-panel shadow-e2 overflow-hidden flex flex-col"
                 initial={{ opacity: 0, x: "-50%", y: rise }}
                 animate={{
                   opacity: 1,
@@ -246,11 +238,11 @@ export function RecordingOverlay({
               >
                 {/* The chrome bar, Detail.dc.html:22-26. rail bg, border-b. */}
                 <div className="flex items-center gap-3.5 px-[18px] py-3.5 border-b border-line bg-rail">
-                  <span className="font-mono text-[9.5px] tracking-[0.13em] text-t3">
+                  <span className="mr-auto font-mono text-[9.5px] tracking-[0.13em] text-t3">
                     {recording.category.toUpperCase()} · {position} OF{" "}
                     {sequence.length}
                   </span>
-                  <span className="ml-auto flex items-center gap-[9px] font-mono text-[9px] tracking-[0.1em] text-t3">
+                  <span className="hidden sm:flex items-center gap-[9px] font-mono text-[9px] tracking-[0.1em] text-t3">
                     <span aria-hidden>←</span>
                     <span aria-hidden>→</span> PREV / NEXT
                     <span aria-hidden className="text-line2">
@@ -284,7 +276,10 @@ export function RecordingOverlay({
                     the mobile form (recording-detail.tsx switches its media to
                     358 at the same breakpoint), and the overlay's 28px sides
                     left that column 44px short of the width it is drawn at. */}
-                <div className="min-h-0 overflow-y-auto px-4 pb-5 pt-4 sm:px-7 sm:pb-7 sm:pt-[26px]">
+                <div
+                  ref={panelBody}
+                  className="recording-overlay-body flex-1 min-h-0 overflow-y-auto px-4 pb-5 pt-4 sm:px-7 sm:pb-7 sm:pt-[26px]"
+                >
                   <RecordingDetail
                     recording={recording}
                     form="overlay"
