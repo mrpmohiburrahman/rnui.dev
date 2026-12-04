@@ -48,6 +48,7 @@ import {
   type ReactNode,
 } from "react"
 import Link from "next/link"
+import { FileVideo } from "lucide-react"
 import { CATEGORIES } from "@/data/categories"
 
 import {
@@ -121,10 +122,10 @@ const fieldClass = `${fieldBase} text-t1`
 const labelClass = "pb-[2px] font-mono text-[9px] tracking-[0.14em] text-t3"
 
 /** One field's refusal, rendered under the field it belongs to. */
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message, id }: { message?: string; id?: string }) {
   if (!message) return null
   return (
-    <p className="m-0 pt-[3px] text-[11px] leading-[1.4] text-fail">
+    <p id={id} className="m-0 pt-[3px] text-[11px] leading-[1.4] text-fail">
       {message}
     </p>
   )
@@ -180,6 +181,7 @@ export default function SubmitForm({
     consent: false,
   })
   const [file, setFile] = useState<File | null>(null)
+  const fileInput = useRef<HTMLInputElement>(null)
   /**
    * The compressed Demo, which is the only thing that may be sent.
    *
@@ -359,6 +361,10 @@ export default function SubmitForm({
 
   function clearFile() {
     cancelCompression()
+    if (fileInput.current) {
+      fileInput.current.value = ""
+      fileInput.current.focus()
+    }
     setFile(null)
     setCompressed(null)
     setToken("")
@@ -657,18 +663,35 @@ export default function SubmitForm({
 
         <div className="mt-[12px] flex flex-col gap-[4px]">
           <FieldLabel htmlFor="demo">DEMO (UP TO 5 MB)</FieldLabel>
-          <input
-            id="demo"
-            type="file"
-            accept={DEMO_ACCEPT}
-            onChange={handleFile}
-            className={`${fieldClass} file:mr-[9px] file:rounded-[7px] file:border-0 file:bg-acc file:px-[9px] file:py-[4px] file:text-[11px] file:text-on-acc`}
-          />
+          <div className="flex min-w-0 items-center gap-[9px] rounded-[10px] border border-line bg-field py-[5px] pl-[11px] pr-[6px]">
+            <FileVideo aria-hidden="true" size={16} className="shrink-0 text-t3" />
+            <span
+              id="demo-filename"
+              title={file?.name}
+              className="min-w-0 flex-1 truncate text-[13px] leading-[18px] text-t1"
+            >
+              {file?.name ?? "No file selected"}
+            </span>
+            <label
+              htmlFor="demo"
+              className="relative inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-line px-[11px] text-[12px] font-semibold leading-tight text-acc hover:border-acc focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-acc md:min-h-[28px]"
+            >
+              {file ? "Change file" : "Choose file"}
+              <input
+                id="demo"
+                ref={fileInput}
+                type="file"
+                accept={DEMO_ACCEPT}
+                aria-describedby={errors.fileBytes ? "demo-filename demo-error" : "demo-filename"}
+                aria-invalid={Boolean(errors.fileBytes)}
+                onChange={handleFile}
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0 file:cursor-pointer"
+              />
+            </label>
+          </div>
           {file && (
             <p className="m-0 flex items-baseline gap-[8px] pt-[3px] text-[11px] tabular-nums text-t2">
-              <span>
-                {file.name} · {(file.size / MB).toFixed(2)} MB
-              </span>
+              <span>{(file.size / MB).toFixed(2)} MB</span>
               <button
                 type="button"
                 onClick={clearFile}
@@ -678,7 +701,7 @@ export default function SubmitForm({
               </button>
             </p>
           )}
-          <FieldError message={errors.fileBytes} />
+          <FieldError id="demo-error" message={errors.fileBytes} />
         </div>
 
         {/* Ticket 06's step, between the size check above and the widget below.

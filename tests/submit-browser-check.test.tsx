@@ -95,6 +95,26 @@ describe("the submission form and browser check", () => {
     })
   }
 
+  it("shows the selected filename once and restores the file chooser after removal", async () => {
+    const name = host.querySelector<HTMLElement>("#demo-filename")!
+    const action = host.querySelector<HTMLInputElement>("#demo")!.closest("label")!
+    expect(action.textContent).toBe("Choose file")
+    expect(name.textContent).toBe("No file selected")
+    await chooseFile()
+    expect(action.textContent).toBe("Change file")
+    expect(name.title).toBe("private-name.mov")
+    expect(host.textContent!.split("private-name.mov")).toHaveLength(2)
+    const removeFile = Array.from(host.querySelectorAll("button")).find(
+      (el) => el.textContent === "REMOVE"
+    )!
+    await act(async () => removeFile.click())
+    expect(action.textContent).toBe("Choose file")
+    expect(name.textContent).toBe("No file selected")
+    expect(document.activeElement).toBe(input("demo"))
+    expect(button().disabled).toBe(true)
+    expect(post).not.toHaveBeenCalled()
+  })
+
   it("waits for compression before it starts the browser check", async () => {
     let finish!: (result: Awaited<ReturnType<typeof compressDemo>>) => void
     vi.mocked(compressDemo).mockReturnValueOnce(
