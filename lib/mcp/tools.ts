@@ -4,6 +4,13 @@ import { z } from "zod4"
 import { allRecordings } from "../../data/catalogue"
 import { CATEGORY_NAMES } from "../../data/categories"
 import type { Recording } from "../../data/recording"
+import {
+  formatCategories,
+  formatContributors,
+  formatFetchResult,
+  formatSearchResults,
+  type FormattableRecording,
+} from "./format"
 import { searchRecordings } from "./search"
 import { recordingUrls } from "./urls"
 
@@ -49,6 +56,9 @@ const snippet = z.object({
   stillUrl: z.httpUrl(),
   view_count: count,
   vote_count: count,
+  twitterId: z.string().optional(),
+  linkedInId: z.string().optional(),
+  githubId: z.string().optional(),
 })
 // These fields come only from the local catalogue. The schema also strips unknown keys.
 const fullRecording = snippet.extend({
@@ -85,12 +95,14 @@ const fullRecording = snippet.extend({
   }),
 })
 
-function reply(structuredContent: Record<string, unknown>, isError = false) {
+function reply(
+  structuredContent: Record<string, unknown>,
+  text: string,
+  isError = false
+) {
   return {
     structuredContent,
-    content: [
-      { type: "text" as const, text: JSON.stringify(structuredContent) },
-    ],
+    content: [{ type: "text" as const, text }],
     // The protocol defines cache hints for tools/list, not tools/call.
     // Carry the application hint in result metadata for tool calls.
     _meta: isError ? { ttlMs: 0, cacheScope: "private" } : catalogueCache,
@@ -160,6 +172,38 @@ function present(
   }
 }
 
+function toFormattable(row: {
+  id: string
+  caption: string
+  description?: string | null
+  contributor: string
+  category: string
+  tags?: string[]
+  pageUrl: string
+  demoUrl?: string
+  view_count?: number | null
+  vote_count?: number | null
+  twitterId?: string
+  linkedInId?: string
+  githubId?: string
+}): FormattableRecording & { pageUrl: string } {
+  return {
+    id: row.id,
+    caption: row.caption,
+    description: row.description,
+    contributor: row.contributor,
+    category: row.category,
+    tags: row.tags ?? [],
+    pageUrl: row.pageUrl,
+    demoUrl: row.demoUrl,
+    view_count: row.view_count ?? null,
+    vote_count: row.vote_count ?? null,
+    twitterId: row.twitterId,
+    linkedInId: row.linkedInId,
+    githubId: row.githubId,
+  }
+}
+
 export function registerCatalogueTools(server: McpServer) {
   server.registerTool(
     "list_categories",
@@ -170,7 +214,10 @@ export function registerCatalogueTools(server: McpServer) {
       inputSchema: noArgs,
       outputSchema: z.object({ categories: z.array(facet) }),
     },
-    () => reply({ categories: listBy("category") })
+    () => {
+      const categories = listBy("category")
+      return reply({ categories }, formatCategories(categories))
+    }
   )
 
   server.registerTool(
@@ -182,7 +229,10 @@ export function registerCatalogueTools(server: McpServer) {
       inputSchema: noArgs,
       outputSchema: z.object({ contributors: z.array(facet) }),
     },
-    () => reply({ contributors: listBy("contributor") })
+    () => {
+      const contributors = listBy("contributor")
+      return reply({ contributors }, formatContributors(contributors))
+    }
   )
 
   server.registerTool(
@@ -196,18 +246,23 @@ export function registerCatalogueTools(server: McpServer) {
     },
     async ({ id }) => {
       const recording = allRecordings.find((row) => row.id === id)
-      if (!recording)
+      if (!recording) {
+        const message =
+          "No Recording has this id. Use search to find a Recording id."
         return reply(
           {
             error: {
               code: "RECORDING_NOT_FOUND",
-              message:
-                "No Recording has this id. Use search to find a Recording id.",
+              message,
             },
           },
+          message,
           true
         )
-      return reply(fullRecording.parse(present(recording, await readCounts())))
+      }
+      const counts = await readCounts()
+      const parsed = fullRecording.parse(present(recording, counts))
+      return reply(parsed, formatFetchResult(toFormattable(parsed)))
     }
   )
 
@@ -222,13 +277,15 @@ export function registerCatalogueTools(server: McpServer) {
     },
     async (input) => {
       const matches = searchRecordings(allRecordings, input)
-      if (matches.length === 0) return reply({ results: [] })
+      if (matches.length === 0) return reply({ results: [] }, formatSearchResults([]))
       const counts = await readCounts()
-      return reply({
-        results: matches.map((recording) =>
-          snippet.parse(present(recording, counts))
-        ),
-      })
+      const presented = matches.map((recording) =>
+        snippet.parse(present(recording, counts))
+      )
+      return reply(
+        { results: presented },
+        formatSearchResults(presented.map((row) => toFormattable(row)))
+      )
     }
   )
 }

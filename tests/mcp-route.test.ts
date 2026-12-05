@@ -100,9 +100,8 @@ async function data(name: string, args?: Record<string, unknown>) {
   const reply = await call(name, args)
   expect(reply.isError).not.toBe(true)
   expect(reply._meta).toMatchObject({ ttlMs: 300_000, cacheScope: "public" })
-  expect(reply.content).toEqual([
-    { type: "text", text: JSON.stringify(reply.structuredContent) },
-  ])
+  expect(typeof reply.content[0].text).toBe("string")
+  expect(reply.content[0].text.length).toBeGreaterThan(0)
   return reply.structuredContent
 }
 
@@ -249,7 +248,7 @@ describe("catalogue MCP route", () => {
       code: "RECORDING_NOT_FOUND",
       message: expect.stringContaining("search"),
     })
-    expect(JSON.parse(reply.content[0].text)).toEqual(reply.structuredContent)
+    expect(reply.content[0].text).toContain("search")
     for (const [tool, args] of [
       ["fetch", { id: "invalid" }],
       ["fetch", { id: firstId, extra: true }],
@@ -335,5 +334,33 @@ describe("catalogue MCP route", () => {
   it("returns an empty list without reading counts on a miss", async () => {
     expect(await searchIds("drawer nonexistentkeyword")).toEqual([])
     expect(getRecordings).not.toHaveBeenCalled()
+  })
+
+  it("returns Sticky Tabs as readable text with creator links", async () => {
+    const reply = await call("search", { query: "Sticky Tabs" })
+    const ids = reply.structuredContent.results.map(
+      (row: { id: string }) => row.id
+    )
+    expect(ids).toContain("01JFP1B1WC9PPK3AAN8ZWYKPTY")
+    expect(reply.content[0].text).toContain("Sticky Tabs")
+    expect(reply.content[0].text).toContain(
+      "A purple tab pill moves between three slots in a dark tab bar."
+    )
+    expect(reply.content[0].text).toContain(
+      "Source: https://www.rnui.dev/recording/01JFP1B1WC9PPK3AAN8ZWYKPTY"
+    )
+    expect(reply.content[0].text).toContain(
+      "Browse all other animations from the same creator: https://www.rnui.dev/products?contributor=Alireza%20Hadjar"
+    )
+    expect(reply.content[0].text).toContain("Creator: Alireza Hadjar")
+    expect(reply.content[0].text).toContain(
+      "GitHub: https://github.com/AlirezaHadjar"
+    )
+    expect(reply.content[0].text).toContain(
+      "LinkedIn: https://www.linkedin.com/in/alireza-hadjar-526590197"
+    )
+    expect(reply.content[0].text).toContain(
+      "Twitter: https://x.com/alireza_hadjar"
+    )
   })
 })

@@ -43,7 +43,8 @@ inspect --method tools/call --tool-name fetch --tool-arg "id=$recording_id"
 6. Check for Demo, Poster, JPEG still, page, and source URLs. Do not request those URLs.
 7. Check the licence and the view and vote counts. An unknown licence is valid.
 8. For each call, require a successful result without `isError: true` or a JSON-RPC error.
-9. Compare `structuredContent` with the parsed JSON text block. Require equal data and a `ttlMs` cache hint.
+9. Check the text block is readable, not raw JSON: numbered caption, Description, `Source:` page URL, `Browse all other animations from the same creator:` link, `Creator:` name with GitHub, LinkedIn, and Twitter links when present.
+10. Check `structuredContent` matches the tool output schema and carries a `ttlMs` cache hint.
 
 ## Record the result
 
