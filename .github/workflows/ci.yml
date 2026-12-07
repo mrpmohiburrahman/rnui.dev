@@ -55,7 +55,10 @@ jobs:
           NEXT_PUBLIC_CDN_URL: https://cdn.rnui.dev
 
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned: `ubuntu-latest` moved to 26.04, and Playwright 1.60.0 has no
+    # browser build or dependency list for it, so `playwright install
+    # --with-deps chromium` fails before any test runs. 24.04 is supported.
+    runs-on: ubuntu-24.04
     needs: quality
     steps:
       - uses: actions/checkout@v4
