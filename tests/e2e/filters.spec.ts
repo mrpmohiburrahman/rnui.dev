@@ -415,18 +415,23 @@ test.describe("on a phone", () => {
 
   // A plural that is wrong is the same lie as a count that is wrong. Derived
   // from the catalogue rather than written down, so the day a second Recording
-  // lands in that Category this fails instead of quietly asserting nothing.
+  // lands with that Contributor this fails instead of quietly asserting nothing.
+  //
+  // It reads `contributor`, not `category`. No Category holds one Recording
+  // now: the catalogue has 18 Categories and the smallest holds two. That is
+  // the report this derivation exists to give. Six Contributors still hold one
+  // Recording each, and the sheet counts that facet too.
   test("Show N recordings is singular at one", async ({ page }) => {
     const only = Object.entries(
       allRecordings.reduce<Record<string, number>>((counts, recording) => {
-        counts[recording.category] = (counts[recording.category] ?? 0) + 1
+        counts[recording.contributor] = (counts[recording.contributor] ?? 0) + 1
         return counts
       }, {})
     ).find(([, count]) => count === 1)
-    expect(only).toBeTruthy()
+    expect(only, "no Contributor holds exactly one Recording").toBeTruthy()
 
     await page.goto(
-      `/products?filters=open&category=${encodeURIComponent(only![0])}`
+      `/products?filters=open&contributor=${encodeURIComponent(only![0])}`
     )
     await expect(
       sheet(page).getByRole("button", { name: "Show 1 recording" })
