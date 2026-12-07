@@ -1,6 +1,7 @@
 import { expect, test, type Browser, type Page } from "@playwright/test"
 
 import starCountFile from "../../scripts/star-count.json"
+import siteStamp from "../../scripts/lastCommitDate.json"
 
 // github-star-button ticket 04.
 //
@@ -48,13 +49,26 @@ test("the file's date never reaches the page, and the control has no title", asy
   // decision is reversed by someone who never read the ticket.
   const html = await (await request.get("/")).text()
 
-  expect(html).not.toContain(starCountFile.generated_at)
+  // The page's own `Updated` stamp is the last commit — a different clock from
+  // the file's, and one that reads as the file's date on any day a commit landed
+  // after the file was written. The refresh commits daily, so that is most days
+  // rather than few. The stamp reaches the document twice, as the `dateTime`
+  // attribute and as the flight data carrying the same element, and both
+  // spellings start with the site's own timestamp — so removing every occurrence
+  // of that timestamp takes the stamp out whole, and what is left must not hold
+  // the file's date anywhere.
+  const withoutSiteStamp = html.split(siteStamp.lastCommitDate).join("")
+  expect(withoutSiteStamp).not.toContain(starCountFile.generated_at)
+
   // `title=` on the anchor specifically. The document has legitimate titles
-  // elsewhere (the <title> element, the search field's), so this is scoped to the
-  // star anchor's own attributes.
-  const anchor = html.match(/<a[^>]*aria-label="Star [^"]*"[^>]*>/)?.[0] ?? ""
+  // elsewhere (the <title> element, the search field's, the stamp's own), so this
+  // is scoped to the star anchor — its attributes and its contents, because a
+  // date set as the anchor's text would undo the same decision by a shorter path.
+  const anchor =
+    html.match(/<a[^>]*aria-label="Star [^"]*"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? ""
   expect(anchor, "the star anchor is not in the served document").not.toBe("")
   expect(anchor).not.toMatch(/title=/)
+  expect(anchor).not.toMatch(/\d{4}-\d{2}-\d{2}/)
 })
 
 test("the accessible name is identical above and below the breakpoint", async ({
