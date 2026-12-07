@@ -1,6 +1,6 @@
 # 10 — Refresh the star count every day, and make the refresh survive a bad API answer
 
-Status: claimed
+Status: resolved
 Type: task
 Blocked by:
 
@@ -102,3 +102,14 @@ repository address, the accessible name, the analytics event and the surface gat
 - 2026-12-07 — Both shell loops were tested against a local bare repository. A competing commit that
   landed during the run caused the first push to fail. The loop took `main`, rewrote the file and
   pushed on attempt 2. The competing commit and the new count both survived.
+- 2026-12-07 — Pushed as `f968030` on `main`. Local `pnpm test` passed both star test files, 11 tests.
+  `pnpm check-types` passed.
+- 2026-12-07 — The dispatched Star Count run `47746467234` finished green. The age step, the fetch step
+  and the job all succeeded. The assertion step was skipped, because the run was manual.
+- 2026-12-07 — The deploy of `f968030` went live. `www.rnui.dev` then rendered `Star 369 stars on
+  GitHub`, which matches GitHub. The local preview renders the same number.
+- 2026-12-07 — CI stays red on `pnpm lint`. The error is a `require()` in
+  `.scratch/social-cards/probe/avif-datauri.tsx:35`. It predates this change.
+- 2026-12-07 — `pnpm test` reports 4 failures in two files: `tests/recording-counts.test.ts` and
+  `tests/firebase-token.test.ts`. Neither file imports the star count. Both failures predate this
+  change.
