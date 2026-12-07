@@ -4,7 +4,7 @@
 // count, linking out to it in a new tab, on the live site only.
 //
 // **The count is inlined, not fetched.** `scripts/star-count.json` is a static
-// import resolved at build time, refreshed weekly by .github/workflows, so
+// import resolved at build time, refreshed daily by .github/workflows, so
 // GitHub is never in a visitor's request path. That is the ticket's whole
 // architecture and the reason the number can never be wrong for a given deploy —
 // and also the reason there is nothing to load, no empty state, no expiry and no

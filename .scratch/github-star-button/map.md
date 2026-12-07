@@ -226,6 +226,16 @@ Desktop chips stay under 44; not this ticket's business. Bound on ticket 07: the
   PR2 unchanged in size — bought with **one negative assertion** pinning that no `title` and no
   `generated_at` reach the DOM, since "nothing" is otherwise the path of least resistance.
 
+- [Refresh the star count every day, and make the refresh survive a bad API answer](issues/10-refresh-daily-and-harden-the-refresh.md) —
+  **Daily schedule, 2-day threshold, validated and retried.** Measured 2026-12-07: GitHub reported 369,
+  the committed file reported 366 from 2026-11-30, and the live header rendered 366. The weekly cadence
+  was priced at 0.4 stars/week. The real rate is 1.8. Ticket 08's architecture is untouched: two keys,
+  shell-only, age captured before the write, assertion on scheduled runs only, no GitHub in a visitor's
+  request path. The threshold stays on the "two consecutive failures before the dated message" property,
+  now at one-day granularity instead of fourteen. The job also stops trusting the API answer: it must be
+  a whole number or nothing is written, so a bad answer can never break the build. Push rejections take
+  `main` and rewrite, and one `concurrency` group keeps two runs off the same file.
+
 ## Not yet specified
 
 _Nothing. The fog is discharged — its three patches are now ruled out of scope below, with the reasoning

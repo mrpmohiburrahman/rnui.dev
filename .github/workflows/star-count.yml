@@ -7,16 +7,27 @@ name: Star Count
 # dying at a missing `pnpm` binary before any of its API calls — a failure
 # surface that is entirely toolchain and not at all GitHub. Nothing here needs a
 # toolchain, so it does not have one.
+#
+# Cadence and threshold are ticket 10 in .scratch/github-star-button/issues/.
+# Weekly left the rendered number up to seven days behind GitHub, and the growth
+# rate the weekly cadence was priced against (0.4 stars/week) has since become
+# about 3 stars/week. The steps, the step order and the two traps are unchanged.
 
 on:
   schedule:
-    # Mondays 09:00 UTC. Unchanged from the workflow this replaces.
-    - cron: "0 9 * * 1"
+    # Daily 09:00 UTC. Was Mondays 09:00 UTC.
+    - cron: "0 9 * * *"
   # Kept: this is how a maintainer repairs by hand.
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# One run at a time. Two runs writing the same file would race, and the loser's
+# push would be rejected as non-fast-forward.
+concurrency:
+  group: star-count
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -60,25 +71,69 @@ jobs:
           set -euo pipefail
 
           # `gh api --jq` is gh's own filter, not a call to a `jq` binary, so the
-          # job still needs nothing installed.
-          stars="$(gh api repos/mrpmohiburrahman/rnui.dev --jq .stargazers_count)"
+          # job still needs nothing installed. Three attempts: one transient API
+          # error must not cost a whole day's refresh.
+          stars=""
+          for attempt in 1 2 3; do
+            if stars="$(gh api repos/mrpmohiburrahman/rnui.dev --jq .stargazers_count)" \
+              && [[ "$stars" =~ ^[0-9]+$ ]]; then
+              break
+            fi
+            stars=""
+            echo "Fetch attempt $attempt returned no whole number. Retrying in 10s."
+            sleep 10
+          done
 
-          # The date is load-bearing, twice over. It is what the staleness
-          # assertion reads, and it is what makes this file always differ week to
-          # week — a file holding only a number whose value happened not to move
-          # would take the "no changes to commit" branch below and the run would
-          # pass having written nothing.
-          printf '{\n  "stars": %s,\n  "generated_at": "%s"\n}\n' \
-            "$stars" "$(date -u +%Y-%m-%d)" > scripts/star-count.json
+          # A value that is not a whole number would be written into a file the
+          # site imports at build time, and a malformed file fails that build.
+          # Stop here instead: the file keeps the last good value.
+          if [ -z "$stars" ]; then
+            echo "::error::The GitHub API returned no whole-number star count after 3 attempts. Nothing was written, so scripts/star-count.json still holds the last good value."
+            exit 1
+          fi
+          echo "GitHub reports $stars stars."
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add scripts/star-count.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore(stars): weekly update $(date -u +%Y-%m-%d)"
-            git push
+
+          # The date is load-bearing, twice over. It is what the staleness
+          # assertion reads, and it is what makes this file always differ day to
+          # day — a file holding only a number whose value happened not to move
+          # would take the "no changes to commit" branch below and the run would
+          # pass having written nothing.
+          #
+          # The whole write-commit-push is one loop, because a push rejected as
+          # non-fast-forward means a commit landed on main while this run was
+          # writing. Taking main and rewriting is safe here: this job is the only
+          # writer of this file, and the count fetched seconds ago is still the
+          # right one.
+          message="chore(stars): daily update $(date -u +%Y-%m-%d)"
+          pushed=""
+          for attempt in 1 2 3; do
+            printf '{\n  "stars": %s,\n  "generated_at": "%s"\n}\n' \
+              "$stars" "$(date -u +%Y-%m-%d)" > scripts/star-count.json
+            git add scripts/star-count.json
+
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              pushed=1
+              break
+            fi
+
+            git commit -m "$message"
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+
+            echo "Push rejected on attempt $attempt. Taking main and retrying."
+            git fetch origin main
+            git reset --hard origin/main
+          done
+
+          if [ -z "$pushed" ]; then
+            echo "::error::Could not push scripts/star-count.json after 3 attempts. The count on main is unchanged."
+            exit 1
           fi
 
       # `always()` so the staleness check still runs on a run where the fetch
@@ -105,13 +160,13 @@ jobs:
             exit 1
           fi
 
-          # 9 days against a 7-day schedule: two consecutive failed runs before
-          # anyone is told, so a single cancelled or delayed run does not train a
-          # maintainer to ignore the alert. At the measured growth of 0.4
-          # stars/week, even that silence leaves the rendered number ~0.8 behind.
-          if [ "$days" -gt 9 ]; then
-            echo "::error::scripts/star-count.json is $days days old (generated $generated_at), over the 9-day threshold. The refresh has been broken since $generated_at."
+          # 2 days against a daily schedule: two consecutive failed refreshes
+          # before the dated message fires, so a single delayed run does not
+          # train a maintainer to ignore the alert. The failed run itself still
+          # goes red on the day it fails.
+          if [ "$days" -gt 2 ]; then
+            echo "::error::scripts/star-count.json is $days days old (generated $generated_at), over the 2-day threshold. The refresh has been broken since $generated_at."
             exit 1
           fi
 
-          echo "Count is $days days old (generated $generated_at), within the 9-day threshold."
+          echo "Count is $days days old (generated $generated_at), within the 2-day threshold."

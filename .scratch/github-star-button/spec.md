@@ -2,10 +2,13 @@
 
 Status: ready-for-agent
 
-Spec synthesised from the wayfinder map at `.scratch/github-star-button/map.md` and its nine resolved
+Spec synthesised from the wayfinder map at `.scratch/github-star-button/map.md` and its ten resolved
 decision tickets. Every decision below traces to one of those tickets; the ticket name is given so a
 reader can zoom to the reasoning and the measurements. Where this spec and a ticket disagree, the
 ticket is right and this spec is stale.
+
+Amended 2026-12-07 by [ticket 10](issues/10-refresh-daily-and-harden-the-refresh.md). The refresh now
+runs daily and the staleness threshold is now 2 days. Everything else in this spec is unchanged.
 
 Domain vocabulary is `CONTEXT.md`. The domain is **Recording** and **Contributor** (ADR-0008) — never
 "entry" or "author". A star count is chrome, not a domain object, and **no term is added to
@@ -42,17 +45,16 @@ spec is mostly about not shipping.
 A star chip in the header's right-hand column, sibling to the existing `Saved` chip, showing the
 repository's star count and linking to it in a new tab.
 
-The number comes from **a committed JSON file refreshed weekly by a dedicated GitHub Actions workflow**,
+The number comes from **a committed JSON file refreshed daily by a dedicated GitHub Actions workflow**,
 not from a fetch. GitHub is never in a visitor's request path. The number **always renders, with no
 date and no expiry**, because the maintainer's decision is that the number is *checked* against GitHub
 rather than glanced at, and a number that is checked needs to be right rather than decorated.
 
 Because "always render" leaves a known window in which the number is 0–1 behind, the defence sits at
-the other end of the pipe: **the weekly workflow asserts, at the start of each run, that its own output
-file is no more than 9 days old, and fails the run if it is.** That failure is the email. A threshold
-that fires on the first hiccup trains a maintainer to ignore it, so 9 days against a 7-day schedule
-means two consecutive failed runs before anyone is told — ≈14 days' worst-case silence, which at
-0.4 stars/week still leaves the rendered number only ≈0.8 behind.
+the other end of the pipe: **the daily workflow asserts, at the start of each run, that its own output
+file is no more than 2 days old, and fails the run if it is.** That failure is the email. A threshold
+that fires on the first hiccup trains a maintainer to ignore it, so 2 days against a 1-day schedule
+means two consecutive failed runs before the dated message fires, about 3 days of silence in total.
 
 Three accessibility obligations come with a control that leaves the site and the build fixes two faults
 in its neighbours: one spoken accessible name at every width on both layouts, a 44px hit target on the
@@ -114,7 +116,7 @@ and the first touches no header code at all.
     missing from the pages I happen to land on.
 25. As a visitor, I want the star control to link to the repository's current address rather than a
     renamed alias, so that I do not follow a redirect.
-26. As a maintainer, I want the star count refreshed automatically once a week, so that I never hand-edit
+26. As a maintainer, I want the star count refreshed automatically once a day, so that I never hand-edit
     it.
 27. As a maintainer, I want to be emailed if the refresh stops working, so that a silently wrong number is
     not what I discover.
@@ -134,7 +136,7 @@ and the first touches no header code at all.
     finding the old address.
 35. As a maintainer, I want the five stale GitHub numbers nothing reads to be deleted, so that the
     repository stops carrying a file whose whole job is to be right about one number and is not.
-36. As a maintainer, I want the weekly job to keep writing its date even when the star count has not
+36. As a maintainer, I want the daily job to keep writing its date even when the star count has not
     moved, so that a run can never pass having written nothing.
 37. As a contributor, I want the project's repository, homepage and issue tracker declared in the
     package manifest, so that I do not have to guess where the code lives.
@@ -170,7 +172,7 @@ and the first touches no header code at all.
   a committed JSON written by automation and imported by a component — the last-commit-date file. JSON
   module resolution is already enabled, so the import needs no config change.
 
-- **A dedicated weekly workflow replaces the existing weekly metrics workflow entirely.** It is
+- **A dedicated daily workflow replaces the existing weekly metrics workflow entirely.** It is
   **shell-only with no toolchain at all**: no Node setup, no pnpm setup, no install step. This is the
   strongest available argument for the shape — the job being replaced has failed 18 runs out of 18,
   dying at a missing `pnpm` binary **before any of its GitHub calls**, so its failure surface is
@@ -191,7 +193,7 @@ and the first touches no header code at all.
 
 - **The assertion runs even when the fetch did not**, guarded to scheduled runs so a manual dispatch
   cannot fail on it. It compares whole days in UTC as integers and fails with the age and the date in
-  the message. Threshold **9 days** against an unchanged weekly Monday schedule.
+  the message. Threshold **2 days** against a daily schedule. Cadence and threshold set by ticket 10.
 
 - **What the assertion catches, stated plainly:** a failed refresh, **one cycle late**. Ordinary exit
   codes catch a green run that wrote nothing, given the retained date; the date assertion adds the
@@ -200,11 +202,11 @@ and the first touches no header code at all.
   step. No threshold changes that; only a second, differently-scheduled checker would, and that cost was
   declined.
 
-- **The number's accuracy cost of the 9-day slack is nil.** At the measured growth of 0.4 stars/week,
-  even a full 14-day silence leaves the rendered number ≈0.8 behind — inside the 0–1 already accepted.
+- **The number's accuracy cost of the 2-day slack is small.** At the measured growth of 1.8 stars/week,
+  a full 3-day silence leaves the rendered number about 0.5 behind, inside the 0–1 already accepted.
 
 - **This is a build-time read, and that is a consequence to state rather than discover.** The count is
-  inlined when the site builds, so the rendered number changes when the weekly commit's **deploy** lands,
+  inlined when the site builds, so the rendered number changes when the daily commit's **deploy** lands,
   not when the commit lands. That is how the last-commit-date file already works. On a branch
   deployment the count is whatever was committed when the branch was cut — consistent with the surface
   decision below.
@@ -228,7 +230,7 @@ and the first touches no header code at all.
 - **The staleness disclosure is permanently closed.** The one truthful thing the site could say to a
   returning visitor is that the number is a snapshot from a given date — and that is exactly what was
   ruled out. It stays ruled out: a date in the UI is a standing claim that this number is good enough to
-  date, which would turn the 9-day failure into a number the page has publicly committed to and visibly
+  date, which would turn a refresh failure into a number the page has publicly committed to and visibly
   broken. The alert goes to the maintainer, which is the right place for it.
 
 - **No acknowledgement of any kind.** No toast, no banner, no one-line note, no changed chip copy, and no
@@ -236,7 +238,7 @@ and the first touches no header code at all.
   chip to a "Starred"-style state both claims something about the visitor's GitHub account on the
   evidence of one outbound click and spends the count, which is the entire social proof.
 
-- **A discrepancy is detected from the committed file's own history.** Every weekly commit is a dated
+- **A discrepancy is detected from the committed file's own history.** Every daily commit is a dated
   before-and-after diff of the number, and the workflow that writes the file already knows the true
   value because it is what fetches it. That is ground truth, dated, diffed, and already in the
   repository's history — stronger than any sampled event and costing nothing.
@@ -389,8 +391,9 @@ and the first touches no header code at all.
 - **PR0 first**, for three reasons. Left inside PR2 it would make that pull request a three-subject pull
   request — count source, star chip, and a breakpoint move. It is the only work in this feature
   verifiable **without touching the header at all**: a green run and a committed diff, which typecheck,
-  lint and unit tests neither pass nor fail on. And it starts the weekly cadence early, so the count is
-  correct and the assertion has been observed for real before anything renders it.
+  lint and unit tests neither pass nor fail on. And it starts the weekly cadence that ticket 10 later
+  tightened to daily, so the count is correct and the assertion has been observed for real before
+  anything renders it.
 
 - **PR1's breakpoint differs from PR2's, deliberately.** PR1 has no star chip and its arithmetic differs.
   It uses the middle breakpoint, where the baseline is already clean, and drops the word below it — which
@@ -526,11 +529,11 @@ Its truth table is asserted directly: preview hides, production shows, absent sh
   it prices the consequence at 0–1 stars behind.
 - **Preconditions on the maintainer, not the code.** Two things cannot be verified from this repository
   and both are recorded rather than assumed. GitHub emails on a failed workflow only if Actions email
-  notifications are enabled in the maintainer's account settings; if they are off, the 9-day assertion
+  notifications are enabled in the maintainer's account settings. If they are off, the 2-day assertion
   becomes the only defence and nothing announces that it fired. And the environment variable the surface
   gate reads is documented by the platform but has never been read in this repository, so the
   implementer's first check is to grep a built preview chunk against production.
-- **A weekly bot commit lands on the main branch, forever.** That is the mechanism working, not noise.
+- **A daily bot commit lands on the main branch, forever.** That is the mechanism working, not noise.
 - **The direction was chosen by measurement, not taste.** Six directions were built and measured against
   the live site at real viewport widths; the winner is the one that pays for its width out of two words
   rather than out of the layout's structure. The prototype lives on a throwaway branch and is not to be
@@ -538,6 +541,6 @@ Its truth table is asserted directly: preview hides, production shows, absent sh
 - **Three costs are stated here rather than left to be discovered**, because each is a thing that will
   otherwise look like a bug: the theme toggle re-wraps at 768–880 and the direction's own arrangement
   regresses 860–890; the rendered number can be 0–1 behind GitHub at any moment; and the star count can
-  sit unchanged for up to two cycles before anyone is emailed.
+  sit unchanged for up to 3 days before anyone is emailed.
 - **Nothing in this feature adds a term to the domain glossary.** The domain is Recording and
   Contributor. A star count, a workflow, and a chip are chrome.

@@ -13,7 +13,7 @@ import { starClicked } from "@/lib/analytics"
 // github-star-button ticket 04, step 1: the count is inlined at build time.
 //
 // **GitHub is never in a visitor's request path.** The count arrives in the
-// committed file, the weekly workflow refreshes it, and the build inlines it. So
+// committed file, the daily workflow refreshes it, and the build inlines it. So
 // the highest-value assertion available is an equality between the served HTML
 // and this file — and that belongs in tests/e2e/star-control.spec.ts, which can
 // read the served document. What this file can do is pin the *file's* contract,
