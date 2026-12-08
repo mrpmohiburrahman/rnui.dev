@@ -161,6 +161,15 @@ export default function AboutPage() {
           Hire me
         </Link>
       </section>
+
+      <p className="mt-8 text-xs">
+        <a
+          href="https://sellmicrosaas.com/listing/react-native-ui-directory-with-505/"
+          className="text-acc underline underline-offset-3 focus-visible:outline focus-visible:outline-acc focus-visible:outline-offset-3"
+        >
+          Listed on Sell Micro SaaS
+        </a>
+      </p>
     </div>
   )
 }
