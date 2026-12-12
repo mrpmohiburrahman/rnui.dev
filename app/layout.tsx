@@ -6,11 +6,7 @@ import "./globals.css"
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import { allRecordings } from "@/data/catalogue"
 import { metadata } from "@/data/meta-data"
-import {
-  categoriesWithCounts,
-  contributorsByCount,
-} from "@/data/recording"
-
+import { categoriesWithCounts, contributorsByCount } from "@/data/recording"
 
 import { CDN_ORIGIN } from "@/lib/cdn"
 import { PostHogProvider } from "@/lib/posthog-provider"
@@ -19,8 +15,8 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { NavSidebar } from "@/components/nav/nav-side-bar"
 import { SaveGateModal } from "@/components/sign-in-control"
 import { SiteFooter } from "@/components/site-footer"
-import { ShellChrome } from "@/components/site-shell"
 import { SiteHeader } from "@/components/site-header"
+import { ShellChrome } from "@/components/site-shell"
 
 import { ThemeProvider } from "./providers"
 
@@ -105,11 +101,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   both live in components/site-shell.tsx, because the Recording
                   detail draws a header of its own and no rail. */}
               <ShellChrome
-                header={
-                  <SiteHeader
-                    recordingCount={allRecordings.length}
-                  />
-                }
+                header={<SiteHeader recordingCount={allRecordings.length} />}
                 rail={
                   <NavSidebar
                     categories={categories}
@@ -128,8 +120,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </ThemeProvider>
           <SiteFooter />
           {process.env.NEXT_PUBLIC_CF_BEACON && (
-            <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-              data-cf-beacon={JSON.stringify({token: process.env.NEXT_PUBLIC_CF_BEACON})} />
+            <script
+              defer
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon={JSON.stringify({
+                token: process.env.NEXT_PUBLIC_CF_BEACON,
+              })}
+            />
           )}
         </body>
       </PostHogProvider>

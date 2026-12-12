@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm check-types
+      - run: pnpm exec vitest run --maxWorkers=2 --reporter=dot
       - name: Build the website and API
         env:
           PUBLIC_BUILD: ${{ secrets.RNUI_PUBLIC_BUILD }}

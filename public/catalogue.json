@@ -3012,6 +3012,58 @@
     "stillUrl": "https://cdn.rnui.dev/thumbnails/carousels/vertical_page_carousel_ritesh.jpg"
   },
   {
+    "id": "01M99FA0NAP3P3T4MTNRFZY267",
+    "description": "App cards emerge from the Dynamic Island in a carousel or stack and return with a genie effect on an upward swipe.",
+    "tags": [
+      "app-switcher",
+      "dynamic-island",
+      "genie",
+      "cards",
+      "carousel",
+      "stack"
+    ],
+    "libraries": [
+      "expo",
+      "react-native",
+      "react-native-reanimated",
+      "react-native-worklets",
+      "react-native-gesture-handler"
+    ],
+    "platform": "expo",
+    "licence": "MIT",
+    "sourceRef": {
+      "host": "github.com",
+      "repo": "rit3zh/genie-island",
+      "ref": "d804494b02db4c1ef26bb761b97c8f7aa90d492f",
+      "path": null
+    },
+    "interactions": [
+      "tap",
+      "swipe"
+    ],
+    "motion": [
+      "morph",
+      "layout",
+      "scale",
+      "blur"
+    ],
+    "caption": "Genie Island",
+    "demoPath": "demo/carousels/genie_island_ritesh.mp4",
+    "posterPath": "thumbnails/carousels/genie_island_ritesh.avif",
+    "durationMs": 9933,
+    "aspect": 0.46,
+    "contributor": "Ritesh",
+    "source": "https://github.com/rit3zh/genie-island/tree/d804494b02db4c1ef26bb761b97c8f7aa90d492f",
+    "twitterId": "rit3zh",
+    "githubId": "rit3zh",
+    "category": "Carousels",
+    "created_at": "2026-12-08T01:58:01.000Z",
+    "demoUrl": "https://cdn.rnui.dev/demo/carousels/genie_island_ritesh.mp4",
+    "posterUrl": "https://cdn.rnui.dev/thumbnails/carousels/genie_island_ritesh.avif",
+    "pageUrl": "https://www.rnui.dev/recording/01M99FA0NAP3P3T4MTNRFZY267",
+    "stillUrl": "https://cdn.rnui.dev/thumbnails/carousels/genie_island_ritesh.jpg"
+  },
+  {
     "id": "01JXY8F2ZVEBM7NDAKKR7YJARE",
     "description": "A monthly total and red bar chart update as arrow buttons step through months.",
     "tags": [

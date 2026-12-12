@@ -541,7 +541,7 @@ export const carousels: Recording[] = [
   },
   {
     id: "01M99FA0NAP3P3T4MTNRFZY267",
-    description: "App cards pour out of the Dynamic Island into a carousel or stack, and a card swiped up melts back into the island with a genie effect.",
+    description: "App cards emerge from the Dynamic Island in a carousel or stack and return with a genie effect on an upward swipe.",
     tags: ["app-switcher","dynamic-island","genie","cards","carousel","stack"],
     libraries: ["expo","react-native","react-native-reanimated","react-native-worklets","react-native-gesture-handler"],
     platform: "expo",

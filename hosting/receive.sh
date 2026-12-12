@@ -9,6 +9,7 @@ release=$(mktemp -d releases/api.XXXXXXXX)
 chmod 755 "$release"
 tar --no-same-owner -xzf - -C "$release"
 test -f "$release/.next/split-api/server.js"
+mkdir -p "$release/.next/split-api/.next/cache"
 old=$(readlink current || true)
 activate() {
   ln -sfn "$1" current

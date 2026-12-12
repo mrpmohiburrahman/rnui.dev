@@ -26,8 +26,6 @@ services:
       traefik.http.routers.rnui-api.entrypoints: websecure
       traefik.http.routers.rnui-api.tls.certresolver: myresolver
       traefik.http.services.rnui-api.loadbalancer.server.port: '3000'
-      traefik.http.routers.rnui-api.middlewares: rnui-body
-      traefik.http.middlewares.rnui-body.buffering.maxRequestBodyBytes: '6291456'
     logging:
       options:
         max-size: 5m

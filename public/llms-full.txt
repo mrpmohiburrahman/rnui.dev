@@ -1,9 +1,18 @@
 # rnui.dev — Full Public Catalogue Index
 
-> 505 React Native UI recordings across 18 categories.
+> 506 React Native UI recordings across 18 categories.
 > MCP endpoint: https://www.rnui.dev/api/mcp
 > Summary index: https://www.rnui.dev/llms.txt
 > Ready build prompts are available to signed-in human Readers on each recording page and are not included in public files.
+
+## Genie Island (Carousels)
+- ID: 01M99FA0NAP3P3T4MTNRFZY267
+- Contributor: Ritesh
+- Page: https://www.rnui.dev/recording/01M99FA0NAP3P3T4MTNRFZY267
+- Source: https://github.com/rit3zh/genie-island/tree/d804494b02db4c1ef26bb761b97c8f7aa90d492f
+- Description: App cards emerge from the Dynamic Island in a carousel or stack and return with a genie effect on an upward swipe.
+- Tags: app-switcher, dynamic-island, genie, cards, carousel, stack
+- Libraries: expo, react-native, react-native-reanimated, react-native-worklets, react-native-gesture-handler
 
 ## Expandable Bottom Tabs (Tab bars)
 - ID: 01M8RJAGYB8J6FA281C9N81AW0

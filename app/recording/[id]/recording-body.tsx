@@ -9,12 +9,12 @@
 
 import { useEffect, useState } from "react"
 import type { Recording } from "@/data/recording"
-import type { CountsByRecording } from "@/lib/counters"
 
 import { recordingFacts } from "@/lib/analytics"
+import type { CountsByRecording } from "@/lib/counters"
 import {
-  VOTED_RECORDING_IDS_KEY,
   useRememberedSet,
+  VOTED_RECORDING_IDS_KEY,
 } from "@/hooks/use-remembered-set"
 import { useSavedDemos } from "@/hooks/use-saved-demos"
 import { RecordingDetail } from "@/components/recording-detail"
@@ -38,10 +38,12 @@ export function RecordingBody({
   const [counts, setCounts] = useState<CountsByRecording>({})
   useEffect(() => {
     const abort = new AbortController()
-    void fetch("/api/counts", {signal:abort.signal}).then(async response => {
-      if(response.ok) setCounts(await response.json())
-    }).catch(()=>{})
-    return ()=>abort.abort()
+    void fetch("/api/counts", { signal: abort.signal })
+      .then(async (response) => {
+        if (response.ok) setCounts(await response.json())
+      })
+      .catch(() => {})
+    return () => abort.abort()
   }, [])
   const { ids: bookmarks, toggleSave: toggleBookmark } = useSavedDemos()
   const { ids: voted, toggle: toggleVote } = useRememberedSet(
@@ -50,13 +52,16 @@ export function RecordingBody({
 
   return (
     <RecordingDetail
-      recording={{...recording,...counts[recording.id]}}
+      recording={{ ...recording, ...counts[recording.id] }}
       // The page form's title is this route's h1 (ticket 09 step 4). The
       // overlay passes Radix's Dialog.Title, which renders an h2, and the
       // component's own default stays h2 for it.
       Title="h1"
       countsOwnOpen
-      topViewCount={Math.max(topViewCount,...Object.values(counts).map(c=>c.view_count||0))}
+      topViewCount={Math.max(
+        topViewCount,
+        ...Object.values(counts).map((c) => c.view_count || 0)
+      )}
       catalogueTotal={catalogueTotal}
       contributorTotal={contributorTotal}
       more={more}
