@@ -124,7 +124,10 @@ export type Recording = {
 export async function getRecordingsWithCounts(): Promise<Recording[]> {
   // The collection name, the fallback and the snapshot walk all live in
   // lib/counters.ts now. This module used to hold the fourth copy of the first two.
-  const countsMap = await counters.readCounts()
+  return mergeCounts(await counters.readCounts())
+}
+
+export function mergeCounts(countsMap: Awaited<ReturnType<typeof counters.readCounts>>): Recording[] {
 
   // Merge counts into the local Recordings
   const recordingsWithCounts: Recording[] = allRecordings.map((recording) => ({

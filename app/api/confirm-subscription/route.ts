@@ -28,6 +28,6 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.redirect(
-    new URL(`/subscribe?confirmed=${confirmed ? "yes" : "no"}`, request.url)
+    new URL(`/subscribe?confirmed=${confirmed ? "yes" : "no"}`, process.env.NEXT_PUBLIC_SITE_ORIGIN || request.url)
   )
 }

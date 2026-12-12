@@ -10,7 +10,7 @@ import {
   categoriesWithCounts,
   contributorsByCount,
 } from "@/data/recording"
-import { Analytics } from "@vercel/analytics/next"
+
 
 import { CDN_ORIGIN } from "@/lib/cdn"
 import { PostHogProvider } from "@/lib/posthog-provider"
@@ -127,7 +127,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Toaster richColors />
           </ThemeProvider>
           <SiteFooter />
-          <Analytics />
+          {process.env.NEXT_PUBLIC_CF_BEACON && (
+            <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon={JSON.stringify({token: process.env.NEXT_PUBLIC_CF_BEACON})} />
+          )}
         </body>
       </PostHogProvider>
     </html>

@@ -1,0 +1,37 @@
+services:
+  api:
+    image: node:22-bookworm-slim
+    restart: unless-stopped
+    user: node
+    working_dir: /srv/api/.next/split-api
+    command: ["node", "--max-old-space-size=216", "server.js"]
+    env_file: production.env
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_ENV: production
+    mem_limit: 384m
+    cpus: 0.8
+    init: true
+    volumes:
+      - ./current:/srv/api:ro
+    tmpfs:
+      - /srv/api/.next/split-api/.next/cache:uid=1000,gid=1000,size=32m
+    networks: [proxy]
+    labels:
+      traefik.enable: 'true'
+      traefik.docker.network: proxy
+      traefik.http.routers.rnui-api.rule: Host(`origin.rnui.dev`) && PathPrefix(`/api/`)
+      traefik.http.routers.rnui-api.entrypoints: websecure
+      traefik.http.routers.rnui-api.tls.certresolver: myresolver
+      traefik.http.services.rnui-api.loadbalancer.server.port: '3000'
+      traefik.http.routers.rnui-api.middlewares: rnui-body
+      traefik.http.middlewares.rnui-body.buffering.maxRequestBodyBytes: '6291456'
+    logging:
+      options:
+        max-size: 5m
+        max-file: '2'
+networks:
+  proxy:
+    external: true

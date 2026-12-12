@@ -1,0 +1,47 @@
+name: Publish RNUI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rnui-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build the website and API
+        env:
+          PUBLIC_BUILD: ${{ secrets.RNUI_PUBLIC_BUILD }}
+        run: |
+          printf '%s\n' "$PUBLIC_BUILD" > "$RUNNER_TEMP/public.env"
+          node --env-file="$RUNNER_TEMP/public.env" hosting/build.mjs api
+          node --env-file="$RUNNER_TEMP/public.env" hosting/build.mjs pages
+          test -f dist/pages/index.html
+          test -f dist/pages/_worker.js
+          test -f dist/pages/404.html
+      - name: Deploy the API
+        env:
+          HOST_KEY: ${{ secrets.RNUI_HOST_KEY }}
+          DEPLOY_KEY: ${{ secrets.RNUI_DEPLOY_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/deploy"
+          printf '%s\n' "$HOST_KEY" > "$RUNNER_TEMP/known_hosts"
+          tar -czf - -C dist/api . | ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -i "$RUNNER_TEMP/deploy" architect@origin.rnui.dev
+      - name: Publish Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: b3a4cec2f17469072a5e97c44424ae14
+          CLOUDFLARE_API_TOKEN: ${{ secrets.RNUI_PAGES_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.172.1 pages deploy dist/pages --project-name rnui-catalogue --branch main --commit-dirty=true

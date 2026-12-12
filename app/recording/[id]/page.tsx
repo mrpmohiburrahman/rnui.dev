@@ -22,7 +22,7 @@ import { getRecordings, getTopViewCount } from "../../actions/get-recordings"
 import { RecordingBody } from "./recording-body"
 
 // The page's counts refresh on the same clock as the grid's.
-export const revalidate = 300
+// The static export refreshes counts in RecordingBody.
 
 type Params = { params: Promise<{ id: string }> }
 

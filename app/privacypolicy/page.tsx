@@ -301,7 +301,7 @@ export default function PrivacyPage() {
               Form inputs are masked before the replay leaves your browser
             </strong>
             , so what you type into the signup or contact form is not in the
-            recording. Vercel Analytics additionally counts page views without
+            recording. Cloudflare Web Analytics counts page views without
             cookies.
           </p>
           <p className={body}>
@@ -362,11 +362,11 @@ export default function PrivacyPage() {
               session replay described above. Stored in the United States.
             </li>
             <li className={body}>
-              <strong className="text-t1">Vercel</strong>, hosts the site and
-              provides the cookieless page view count.
+              <strong className="text-t1">AlexHost</strong> hosts our API in Moldova.
+              It processes requests for counts, saved Demos, prompts, email, and submissions.
             </li>
             <li className={body}>
-              <strong className="text-t1">Cloudflare</strong>, serves every Demo
+              <strong className="text-t1">Cloudflare</strong> hosts the website, stores saved Demos and preferences, and serves every Demo
               and Poster from <code>cdn.rnui.dev</code>, so your IP address
               reaches Cloudflare whenever a Recording loads, and forwards mail
               sent to {CONTACT_EMAIL} on to the maintainer&apos;s inbox. It also

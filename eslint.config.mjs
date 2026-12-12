@@ -11,6 +11,7 @@ const eslintConfig = [
   {
     ignores: [
       ".next/**",
+      "dist/**",
       ".docusaurus/**",
       "out/**",
       "build/**",

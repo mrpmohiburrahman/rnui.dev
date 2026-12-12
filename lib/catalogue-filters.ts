@@ -94,6 +94,10 @@ function matching(
  * Null when nothing is filtered: an unfiltered catalogue is never zero, so the
  * panel would have nothing to say.
  */
+export function filteredCatalogue(recordings: Recording[], active: ActiveFilters) {
+  return matching(recordings, active, activeKeys(active))
+}
+
 export function catalogueDiagnosis(
   recordings: Recording[],
   active: ActiveFilters
