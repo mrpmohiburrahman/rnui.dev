@@ -7,7 +7,7 @@
 
 ## Long Press Context Menu (Drop Down)
 - ID: 01MA1D3QVYNBM1XB51V8VJQBAS
-- Contributor: BohdanShh
+- Contributor: Bohdan Shemyhon
 - Page: https://www.rnui.dev/recording/01MA1D3QVYNBM1XB51V8VJQBAS
 - Source: https://github.com/BohdanShh/react-native-peek-menu
 - Description: A long press on a photo blurs the grid and opens a preview with a five-item context menu.

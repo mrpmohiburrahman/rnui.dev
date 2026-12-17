@@ -231,7 +231,7 @@ export const drop_down: Recording[] = [
     durationMs: 9250,
     aspect: 0.46,
     hue: 205,
-    contributor: "BohdanShh",
+    contributor: "Bohdan Shemyhon",
     source:
       "https://github.com/BohdanShh/react-native-peek-menu",
     linkedInId: "bohdahshh",

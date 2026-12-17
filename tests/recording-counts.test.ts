@@ -102,7 +102,7 @@ describe("contributorsByCount", () => {
       { name: "Enes Öztürk", count: 2 },
       { name: "Epicode | 0xV", count: 2 },
       { name: "Zakaria Kerkeb", count: 2 },
-      { name: "BohdanShh", count: 1 },
+      { name: "Bohdan Shemyhon", count: 1 },
       { name: "Hubert Ryan", count: 1 },
       { name: "Nathan Schroeder", count: 1 },
       { name: "Pablo Giraud-Carrier", count: 1 },
