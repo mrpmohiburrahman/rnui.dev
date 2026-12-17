@@ -14,7 +14,7 @@ import {
 // localeCompare tie-break, so the four the rail shows stay the four with the most.
 
 describe("RECORDINGS_PER_CATEGORY", () => {
-  it("counts the whole catalogue, per Category, summing to 506", () => {
+  it("counts the whole catalogue, per Category, summing to 507", () => {
     expect(RECORDINGS_PER_CATEGORY).toEqual({
       Accordions: 7,
       "Arc Sliders": 2,
@@ -23,7 +23,7 @@ describe("RECORDINGS_PER_CATEGORY", () => {
       Carousels: 24,
       Charts: 9,
       "Circular Progress Bars": 8,
-      "Drop Down": 10,
+      "Drop Down": 11,
       "Full Apps": 6,
       Headers: 6,
       List: 22,
@@ -40,13 +40,13 @@ describe("RECORDINGS_PER_CATEGORY", () => {
       (sum, count) => sum + count,
       0
     )
-    expect(total).toBe(506)
+    expect(total).toBe(507)
   })
 })
 
 describe("RECORDINGS_PER_CONTRIBUTOR", () => {
-  it("counts 33 contributors, the whole catalogue again", () => {
-    expect(Object.keys(RECORDINGS_PER_CONTRIBUTOR)).toHaveLength(33)
+  it("counts 34 contributors, the whole catalogue again", () => {
+    expect(Object.keys(RECORDINGS_PER_CONTRIBUTOR)).toHaveLength(34)
     expect(RECORDINGS_PER_CONTRIBUTOR["Maxim Kachurin"]).toBe(3)
     expect(RECORDINGS_PER_CONTRIBUTOR["Enzo Manuel Mangano (Reactiive)"]).toBe(
       139
@@ -102,6 +102,7 @@ describe("contributorsByCount", () => {
       { name: "Enes Öztürk", count: 2 },
       { name: "Epicode | 0xV", count: 2 },
       { name: "Zakaria Kerkeb", count: 2 },
+      { name: "BohdanShh", count: 1 },
       { name: "Hubert Ryan", count: 1 },
       { name: "Nathan Schroeder", count: 1 },
       { name: "Pablo Giraud-Carrier", count: 1 },
@@ -110,6 +111,6 @@ describe("contributorsByCount", () => {
       { name: "Wahab Balogun", count: 1 },
     ])
 
-    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(506)
+    expect(ranked.reduce((sum, c) => sum + c.count, 0)).toBe(507)
   })
 })

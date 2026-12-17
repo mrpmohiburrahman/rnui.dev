@@ -1,9 +1,18 @@
 # rnui.dev — Full Public Catalogue Index
 
-> 506 React Native UI recordings across 18 categories.
+> 507 React Native UI recordings across 18 categories.
 > MCP endpoint: https://www.rnui.dev/api/mcp
 > Summary index: https://www.rnui.dev/llms.txt
 > Ready build prompts are available to signed-in human Readers on each recording page and are not included in public files.
+
+## Long Press Context Menu (Drop Down)
+- ID: 01MA1D3QVYNBM1XB51V8VJQBAS
+- Contributor: BohdanShh
+- Page: https://www.rnui.dev/recording/01MA1D3QVYNBM1XB51V8VJQBAS
+- Source: https://github.com/BohdanShh/react-native-peek-menu
+- Description: A long press on a photo blurs the grid and opens a preview with a five-item context menu.
+- Tags: context-menu, long-press, menu, peek-menu, photos
+- Libraries: expo, react-native, react-native-peek-menu, react-native-reanimated, react-native-gesture-handler
 
 ## Genie Island (Carousels)
 - ID: 01M99FA0NAP3P3T4MTNRFZY267
