@@ -1,0 +1,62 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "MD. Mohibur Rahman",
+    "email": "mrpmohiburrahman@gmail.com",
+    "description": "I'm Mohibur, a React Native developer in Bangladesh. I started rnui.dev in June 2024 and I maintain it on my own. I'm laid off right now, and nobody has paid me for this work so far. My LinkedIn: https://www.linkedin.com/in/mrpmohiburrahman/",
+    "webpageUrl": {
+      "url": "https://www.rnui.dev/aboutus"
+    }
+  },
+  "projects": [
+    {
+      "guid": "rnui-dev",
+      "name": "rnui.dev",
+      "description": "rnui.dev is a free site where React Native developers can watch a UI animation and then open the source it came from. It has 507 demos from 34 contributors, for things like bottom sheets, tab bars, carousels and onboarding screens.\n\nThe code for these animations is spread across a lot of GitHub repos. Without a video, you have to clone a repo and run it just to see how the animation feels. The other collections I know of mostly show one person's work. I wanted one place for everyone's.\n\nI run most of the animations in the iOS simulator on my Mac before I publish them. There's also a free MCP server, so a coding agent can search the demos too.\n\nIn the 30 days to December 5, 2026, the site got 1,420 unique visitors, up from 846 in the 30 days before. People played the demos 35,576 times in those 30 days, and 110,892 times in total. It's small next to most projects you fund, but it's growing and it's just me running it.\n\nThe site's code is MIT. Each recording belongs to the person who made it.",
+      "webpageUrl": {
+        "url": "https://www.rnui.dev"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/mrpmohiburrahman/rnui.dev",
+        "wellKnown": "https://github.com/mrpmohiburrahman/rnui.dev/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "react-native",
+        "animation",
+        "mobile",
+        "design",
+        "developer-tools",
+        "education"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Bank wire to Bangladesh. Payoneer and Wise also work. GitHub Sponsors, Stripe and PayPal don't work for me here. Email me for the details."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "one-year",
+        "status": "active",
+        "name": "Keep rnui.dev running for one year",
+        "description": "One year of my part-time work: checking and recording new demos, fixing bugs, and paying for the server, domain and email. The site makes $0. It used up Vercel's free plan in November, so I moved it to Cloudflare and a small VPS, and I may hit Cloudflare's limit too. I can't keep doing this for free, so the site is listed for sale. With this grant I'd take the listing down and keep the site free and open source for at least that year.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "bank"
+        ]
+      }
+    ]
+  }
+}
